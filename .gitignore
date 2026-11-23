@@ -57,6 +57,13 @@ reports/*
 !images/cnn_gradcam_by_class.png
 !images/mlp_cnn_comparison.png
 
+# Evidencias nuevas de la EP3. Los modelos entrenados siguen siendo locales.
+!reports/ep3/
+!reports/ep3/**
+!images/ep3/
+!images/ep3/**
+output/ep3/models/
+
 # Revision individual EP2: evidencias pequenas, modelo reconstruible local.
 output/jenaro_ep2/models/
 !reports/jenaro_ep2_revision.md

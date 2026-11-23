@@ -1,0 +1,10 @@
+id,modelo,cambio_controlado,valor,condiciones_fijas,metrica_seleccion,responsable,estado
+MLP-0,MLP,linea_base,C_grande_EP1,"split 42; 20 epocas; batch 128; Adam 0.001",f1_macro_validacion,Jenaro,historico
+MLP-1,MLP,dropout,0.25,"arquitectura C_grande; split 42; batch 128; Adam 0.001",f1_macro_validacion,Jenaro,pendiente
+MLP-2,MLP,L2,0.0001,"arquitectura C_grande; dropout 0; split 42; batch 128",f1_macro_validacion,Jenaro,pendiente
+MLP-3,MLP,batch_normalization,activada,"arquitectura C_grande; dropout 0; L2 0; split 42",f1_macro_validacion,Jenaro,pendiente
+CNN-0,CNN,linea_base,CNN_EP2,"split 42; 20 epocas; batch 128; Adam 0.001",f1_macro_validacion,Jenaro,historico
+CNN-1,CNN,data_augmentation,activada,"arquitectura EP2; dropout 0.25/0.40; split 42",f1_macro_validacion,Jenaro,pendiente
+CNN-2,CNN,batch_normalization,activada,"arquitectura EP2; sin augmentation; split 42",f1_macro_validacion,Jenaro,pendiente
+CNN-3,CNN,L2,0.0001,"arquitectura EP2; sin augmentation; sin batch norm",f1_macro_validacion,Jenaro,pendiente
+CNN-4,CNN,learning_rate,0.0005,"arquitectura EP2; regularizacion base; split 42",f1_macro_validacion,Jenaro,pendiente

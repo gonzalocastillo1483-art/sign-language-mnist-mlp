@@ -1,13 +1,36 @@
-# Clasificacion de lenguaje de senas: MLP y CNN
+# Clasificacion de lenguaje de senas: MLP, CNN y optimizacion
 
 Proyecto del equipo formado por **Gonzalo Castillo, Jenaro Marin y Jason
-Aguilera** para las evaluaciones EP1 y EP2 de TLY1102.
+Aguilera** para las evaluaciones EP1, EP2 y EP3 de TLY1102.
 
 - **EP1:** modelo base MLP para clasificacion multiclase.
 - **EP2:** red neuronal convolucional (CNN) sobre el mismo problema y dataset.
+- **EP3:** optimizacion, auditoria, explicabilidad y seleccion tecnica del
+  modelo final dentro de un Pipeline Integrado.
 
 La rama `main` conserva la entrega MLP. La rama `ep2-cnn` desarrolla la CNN y
-la comparacion objetiva entre ambos modelos.
+la comparacion objetiva entre ambos modelos. La rama `ep3-optimizacion`
+contiene la optimizacion controlada, la auditoria y la defensa final.
+
+## Entrega EP3
+
+La EP3 reutiliza el Pipeline de las entregas anteriores. No reconstruye la
+solucion desde cero: compara configuraciones controladas, analiza
+regularizacion y generalizacion, audita errores y sesgos, utiliza XAI y
+justifica el modelo recomendado.
+
+Entregables base:
+
+- [Informe tecnico EP3](INFORME_TECNICO_EP3.md).
+- [Notebook integrado EP3](notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
+- [Reparto de trabajo EP3](presentation/reparto_ep3.md).
+- [Guion base de 10 minutos](presentation/guion_ep3.md).
+- [Plan de experimentos](reports/ep3/plan_experimentos.csv).
+- [Estructura de evidencias](reports/ep3/README.md).
+
+Los resultados historicos de EP1 y EP2 se usan como linea base. Los nuevos
+resultados de EP3 deben completarse solo despues de ejecutar los experimentos;
+el equipo no debe reemplazar campos pendientes con cifras estimadas.
 
 ## Problema y dataset
 
