@@ -27,10 +27,33 @@ Entregables base:
 - [Guion base de 10 minutos](presentation/guion_ep3.md).
 - [Plan de experimentos](reports/ep3/plan_experimentos.csv).
 - [Estructura de evidencias](reports/ep3/README.md).
+- [Base de la presentacion EP3](presentation/base_ep3.md).
+- [Descargar PowerPoint base EP3](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
 
 Los resultados historicos de EP1 y EP2 se usan como linea base. Los nuevos
 resultados de EP3 deben completarse solo despues de ejecutar los experimentos;
 el equipo no debe reemplazar campos pendientes con cifras estimadas.
+
+### Reparto EP3 y orden de trabajo
+
+| Integrante | Bloque principal | Diapositivas | Evidencia que debe pushear |
+| --- | --- | ---: | --- |
+| Gonzalo Castillo | Problema, KPIs, CRISP-DM, datos, Pipeline y etica | 1-3 | EDA, calidad de datos, README e informe 1-4 y 10 |
+| Jenaro Marin | Regularizacion y optimizacion controlada | 4-6 | Codigo, curvas y `resultados_experimentos.csv` |
+| Jason Aguilera | Evaluacion final, XAI y seleccion del modelo | 7-10 | Metricas, matrices, XAI y comparacion final |
+
+Todos trabajan sobre `ep3-optimizacion`. Antes de editar:
+
+```powershell
+git switch ep3-optimizacion
+git pull --ff-only origin ep3-optimizacion
+```
+
+Cada integrante agrega solo los archivos de su bloque, hace commits
+descriptivos en espanol y ejecuta `git push origin ep3-optimizacion`. Los
+archivos compartidos se editan en orden Gonzalo, Jenaro y Jason, avisando al
+grupo al comenzar y terminar. El detalle completo esta en
+[`presentation/reparto_ep3.md`](presentation/reparto_ep3.md).
 
 ## Problema y dataset
 
