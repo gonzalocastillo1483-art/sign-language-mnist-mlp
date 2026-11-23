@@ -1,0 +1,14 @@
+{
+  "train_original": 27455,
+  "test_oficial": 7172,
+  "columnas_train": 785,
+  "nulos_train": 0,
+  "nulos_test": 0,
+  "pixel_min": 0,
+  "pixel_max": 255,
+  "clases": 24,
+  "split_train": 21964,
+  "split_validation": 5491,
+  "split_test": 7172,
+  "semilla": 42
+}
