@@ -33,12 +33,13 @@ test y mantiene trazabilidad entre cada decision y su evidencia.
 Trabajamos con Sign Language MNIST. El entrenamiento original contiene 27.455
 imagenes y el test oficial 7.172. Del entrenamiento dejamos 21.964 ejemplos
 para entrenar y 5.491 para validar, manteniendo la distribucion de las 24
-clases. J y Z no aparecen porque sus senas requieren movimiento. La
-distribucion es relativamente equilibrada entre letras, pero eso no permite
-afirmar que el sistema sea justo entre grupos de personas: el dataset no trae
-atributos demograficos suficientes. Por eso nuestro alcance se limita a
-imagenes estaticas similares a las del dataset y declaramos la validacion
-externa como una mejora necesaria.
+clases. J y Z no aparecen porque sus senas requieren movimiento. No detectamos
+duplicados exactos ni imagenes compartidas entre train y test. Sin embargo, la
+proporcion por letra cambia hasta 3,46 puntos porcentuales: E aumenta y R
+disminuye en test. Esto justifica usar F1 macro y metricas por clase. Ademas,
+el dataset no trae atributos demograficos suficientes para afirmar equidad,
+por lo que nuestro alcance se limita a imagenes estaticas similares a las del
+dataset.
 
 ## Jenaro Marin - diapositivas 4 a 6 (03:20-06:35)
 

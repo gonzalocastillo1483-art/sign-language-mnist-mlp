@@ -31,11 +31,13 @@ Visual: flujo horizontal con las etapas y sus evidencias.
 - 27.455 imagenes de entrenamiento y 7.172 de test oficial.
 - 24 clases; J y Z no estan presentes porque requieren movimiento.
 - 21.964 ejemplos de entrenamiento y 5.491 de validacion.
-- Las clases estan razonablemente distribuidas, pero no hay atributos
-  demograficos para medir equidad entre grupos de personas.
+- No se detectaron duplicados exactos ni imagenes compartidas entre los CSV.
+- La proporcion por letra cambia entre train y test hasta 3,458 puntos; E
+  aumenta y R disminuye en el test oficial.
+- No hay atributos demograficos para medir equidad entre grupos de personas.
 - El alcance se limita a imagenes estaticas del dataset.
 
-Visual: `images/ep3/distribucion_clases.png`.
+Visual: `images/ep3/distribucion_train_test.png`.
 
 ## Diapositiva 4 - Regularizacion aplicada (Jenaro, 03:20-04:20)
 

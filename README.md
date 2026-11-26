@@ -55,6 +55,22 @@ archivos compartidos se editan en orden Gonzalo, Jenaro y Jason, avisando al
 grupo al comenzar y terminar. El detalle completo esta en
 [`presentation/reparto_ep3.md`](presentation/reparto_ep3.md).
 
+### Estado del bloque de Gonzalo
+
+El bloque de problema, KPIs, datos, CRISP-DM, Pipeline, etica y
+reproducibilidad esta completado. La auditoria verifico esquema, nulos, rango
+de pixeles, duplicados, coincidencias entre train/test, soporte por clase y
+hashes SHA-256 de los CSV. Para regenerar las evidencias:
+
+```powershell
+python scripts\auditar_datos_ep3.py --project-root .
+```
+
+- [Resumen del aporte de Gonzalo](reports/ep3/gonzalo_entrega.md).
+- [Auditoria de datos](reports/ep3/auditoria_datos.json).
+- [Comparacion train-test](reports/ep3/comparacion_distribuciones.csv).
+- [Grafico de distribuciones](images/ep3/distribucion_train_test.png).
+
 ## Problema y dataset
 
 El objetivo es clasificar imagenes de manos que representan letras del

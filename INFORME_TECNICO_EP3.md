@@ -112,8 +112,32 @@ La distribucion por clase no debe describirse simplemente como equilibrada sin
 mostrar sus conteos. Para EP3 se conservara una tabla y un grafico con soporte
 por clase.
 
-> **Pendiente EP3 - Gonzalo:** exportar `images/ep3/distribucion_clases.png` y
-> `reports/ep3/calidad_datos.json` desde el notebook final.
+La auditoria ejecutada sobre los CSV reales verifico:
+
+| Control | Resultado |
+| --- | ---: |
+| Valores nulos en train/test | 0 / 0 |
+| Rango de pixeles en ambas particiones | 0-255 |
+| Filas exactas duplicadas en train/test | 0 / 0 |
+| Hashes de imagen compartidos entre train y test | 0 |
+| Hashes con etiquetas conflictivas | 0 |
+| Clase con menor soporte en train | E, 957 imagenes |
+| Clase con mayor soporte en train | R, 1.294 imagenes |
+| Razon entre soporte maximo y minimo | 1,3521 |
+| Mayor diferencia de proporcion train-test | 3,458 puntos porcentuales |
+
+Aunque no se detectaron duplicados exactos ni coincidencias de imagen entre
+los CSV, la composicion por letra cambia entre train y test. La letra E pasa de
+3,49% en train a 6,94% en test, mientras R baja de 4,71% a 2,01%. Esto ayuda a
+explicar por que una validacion interna alta no garantiza el mismo resultado
+en el test oficial y justifica usar F1 macro, metricas por clase y matrices de
+confusion ademas de accuracy.
+
+Las evidencias quedan versionadas en `reports/ep3/auditoria_datos.json`,
+`reports/ep3/comparacion_distribuciones.csv`,
+`images/ep3/distribucion_clases.png` e
+`images/ep3/distribucion_train_test.png`. Los hashes SHA-256 de ambos CSV
+permiten verificar que todos trabajan con la misma copia de los datos.
 
 ## 3. Metodologia CRISP-DM
 
@@ -171,6 +195,14 @@ Se registra semilla 42, versiones de dependencias, configuraciones, numero de
 epocas, batch, tiempo, hashes de datos y criterio de seleccion. TensorFlow
 puede producir pequenas diferencias entre entornos aun usando la misma
 semilla; por eso cada resultado debe identificar su corrida.
+
+La auditoria de Gonzalo registra automaticamente el esquema, los hashes de los
+CSV, la normalizacion `x / 255.0`, el soporte por clase y la regla que reserva
+el test para la evaluacion final. Se reproduce con:
+
+```powershell
+python scripts\auditar_datos_ep3.py --project-root .
+```
 
 ## 5. Regularizacion
 
@@ -414,6 +446,11 @@ notebooks/04_sign_language_mnist_ep3_pipeline.ipynb
 Los tres integrantes deben revisar el notebook completo, las cifras del
 informe y la presentacion, y estar preparados para preguntas cruzadas.
 
+El bloque de Gonzalo esta completado y versionado. Jenaro puede comenzar desde
+el plan experimental sin volver a preparar ni dividir los datos. Jason debe
+usar las configuraciones congeladas por validacion y considerar los cambios de
+distribucion por clase al interpretar las metricas finales.
+
 ## Referencias internas
 
 - `reports/jenaro_entrenamiento.json`: configuraciones y resultados MLP EP1.
@@ -422,4 +459,8 @@ informe y la presentacion, y estar preparados para preguntas cruzadas.
 - `output/jason_ep2/reports/mlp_cnn_comparison_exact.csv`: comparacion
   historica.
 - `reports/ep3/plan_experimentos.csv`: experimentos nuevos planificados.
+- `reports/ep3/auditoria_datos.json`: controles de calidad, duplicados,
+  trazabilidad y distribucion.
+- `reports/ep3/comparacion_distribuciones.csv`: soporte y porcentaje por letra
+  en train y test.
 - `reports/ep3/README.md`: reglas y evidencias requeridas.
