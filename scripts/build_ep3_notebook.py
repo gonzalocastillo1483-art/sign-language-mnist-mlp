@@ -155,6 +155,58 @@ plt.savefig(IMAGE_DIR / "distribucion_clases.png", dpi=180)
 plt.show()
 """
     ),
+    code(
+        """
+from scripts.auditar_datos_ep3 import audit_data
+
+data_audit = audit_data(ROOT)
+distribution_comparison = pd.read_csv(
+    REPORT_DIR / "comparacion_distribuciones.csv"
+)
+
+largest_shifts = (
+    distribution_comparison
+    .assign(abs_diferencia_pp=lambda frame: frame["diferencia_pp"].abs())
+    .sort_values("abs_diferencia_pp", ascending=False)
+    .head(8)
+)
+
+pd.DataFrame({
+    "indicador": [
+        "duplicados exactos train",
+        "duplicados exactos test",
+        "hashes compartidos train-test",
+        "razon maximo/minimo en train",
+        "mayor cambio de soporte train-test (pp)",
+    ],
+    "valor": [
+        data_audit["calidad"]["filas_exactas_duplicadas_train"],
+        data_audit["calidad"]["filas_exactas_duplicadas_test"],
+        data_audit["calidad"]["hashes_imagen_compartidos_train_test"],
+        data_audit["distribucion"]["razon_max_min_train"],
+        data_audit["distribucion"]["max_diferencia_train_test_pp"],
+    ],
+})
+"""
+    ),
+    markdown(
+        """
+### Interpretacion de la auditoria de datos
+
+- No se detectaron filas exactas duplicadas ni hashes de imagen compartidos
+  entre los CSV de train y test.
+- El soporte de train no es perfectamente uniforme: la razon entre la clase
+  con mas y menos imagenes es 1,35.
+- La composicion por clase cambia entre train y test. La mayor diferencia es
+  cercana a 3,46 puntos porcentuales, por lo que F1 macro y metricas por clase
+  son necesarias ademas de accuracy.
+- Los hashes SHA-256 y la semilla 42 quedan registrados para trazabilidad.
+
+**Estado del bloque Gonzalo:** datos, EDA, KPIs, CRISP-DM, Pipeline, riesgos y
+reproducibilidad completados. Los bloques de Jenaro y Jason permanecen
+pendientes hasta ejecutar sus experimentos reales.
+"""
+    ),
     markdown(
         """
 ## 3. CRISP-DM y Pipeline Integrado - Gonzalo

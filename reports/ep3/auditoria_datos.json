@@ -1,0 +1,67 @@
+{
+  "esquema": {
+    "filas_train": 27455,
+    "filas_test": 7172,
+    "columnas": 785,
+    "columnas_pixeles": 784,
+    "clases_train": 24,
+    "clases_test": 24,
+    "etiquetas": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ]
+  },
+  "calidad": {
+    "nulos_train": 0,
+    "nulos_test": 0,
+    "pixel_min_train": 0,
+    "pixel_max_train": 255,
+    "pixel_min_test": 0,
+    "pixel_max_test": 255,
+    "filas_exactas_duplicadas_train": 0,
+    "filas_exactas_duplicadas_test": 0,
+    "imagenes_duplicadas_train": 0,
+    "imagenes_duplicadas_test": 0,
+    "hashes_imagen_compartidos_train_test": 0,
+    "filas_train_con_hash_compartido": 0,
+    "filas_test_con_hash_compartido": 0,
+    "hashes_con_etiquetas_conflictivas": 0
+  },
+  "distribucion": {
+    "clase_train_min": "E",
+    "soporte_train_min": 957,
+    "clase_train_max": "R",
+    "soporte_train_max": 1294,
+    "razon_max_min_train": 1.3521,
+    "max_diferencia_train_test_pp": 3.458
+  },
+  "trazabilidad": {
+    "sha256_train": "4c2897f19fab2b0ae2a7e4fa82e969043315d9f3a1a9cc0948b576bf1189a7e5",
+    "sha256_test": "0e9d67bae23e67f40728e0b63bf15ad4bd5175947b8a9fac5dd9f17ce133c47b",
+    "semilla_split": 42,
+    "normalizacion": "x / 255.0",
+    "uso_test": "solo evaluacion final despues de seleccionar por validacion"
+  }
+}
