@@ -27,7 +27,7 @@ def code(text: str):
 
 notebook = {
     "nbformat": 4,
-    "nbformat_minor": 5,
+    "nbformat_minor": 4,
     "metadata": {
         "kernelspec": {
             "display_name": "Python 3",
@@ -47,9 +47,9 @@ notebook["cells"] = [
 **Equipo:** Gonzalo Castillo, Jenaro Marin y Jason Aguilera  
 **Problema:** clasificacion de 24 letras estaticas ASL con Sign Language MNIST
 
-Este notebook reutiliza EP1 y EP2. La base ejecutable incluye trazabilidad,
-datos, EDA, lineas base y plan experimental. Los bloques de optimizacion y
-auditoria deben completarse con resultados reales antes de entregar.
+Este notebook reutiliza EP1 y EP2. Incluye trazabilidad, datos, EDA,
+referencias historicas y los experimentos de optimizacion de la EP3.
+La evaluacion final de los candidatos queda a cargo de Jason.
 """
     ),
     markdown(
@@ -203,8 +203,7 @@ pd.DataFrame({
 - Los hashes SHA-256 y la semilla 42 quedan registrados para trazabilidad.
 
 **Estado del bloque Gonzalo:** datos, EDA, KPIs, CRISP-DM, Pipeline, riesgos y
-reproducibilidad completados. Los bloques de Jenaro y Jason permanecen
-pendientes hasta ejecutar sus experimentos reales.
+reproducibilidad completados.
 """
     ),
     markdown(
@@ -270,30 +269,66 @@ plt.show()
         """
 ## 4. Regularizacion y optimizacion - Jenaro
 
-Ejecutar el plan de `reports/ep3/plan_experimentos.csv`. Mantener fijas las
-condiciones comunes y modificar un hiperparametro por vez. Registrar tambien
-los resultados que no mejoren.
+Se repiten dos referencias y se comparan con siete variantes, cambiando un
+factor por variante y manteniendo la particion estratificada de la EP2
+(semilla 42). El script de entrenamiento utiliza solo el CSV de entrenamiento
+para construir los conjuntos de ajuste y validacion.
 
-La seleccion debe usar F1 macro de validacion y `val_loss`. El test permanece
-cerrado hasta congelar una configuracion MLP y una CNN.
+Se clasifica cada arquitectura por F1 macro de validacion y, en caso de empate,
+por entropia cruzada predictiva de validacion. La penalizacion L2 se registra
+aparte para comparar la misma perdida predictiva en las nueve configuraciones.
 """
     ),
     code(
         """
-experiment_plan = pd.read_csv(REPORT_DIR / "plan_experimentos.csv")
-experiment_plan
+import subprocess
+
+# Cambia a True para ejecutar el script y generar los resultados que falten.
+REENTRENAR_EP3 = False
+if REENTRENAR_EP3:
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "train_ep3.py"), "--project-root", str(ROOT)],
+        cwd=ROOT,
+        check=True,
+    )
+
+resultados_path = REPORT_DIR / "resultados_experimentos.csv"
+seleccion_path = REPORT_DIR / "seleccion_modelos.json"
+if not (resultados_path.is_file() and seleccion_path.is_file()):
+    raise FileNotFoundError(
+        "Faltan resultados de la EP3. Descarga la rama actualizada o activa REENTRENAR_EP3."
+    )
+
+resultados_ep3 = pd.read_csv(resultados_path)
+seleccion_ep3 = json.loads(seleccion_path.read_text(encoding="utf-8"))
+if seleccion_ep3["status"] != "complete" or len(resultados_ep3) != seleccion_ep3["configurations_completed"]:
+    raise ValueError("La busqueda EP3 no esta completa.")
+
+columnas_ep3 = [
+    "id", "cambio_controlado", "valor", "val_accuracy", "val_precision_macro",
+    "val_recall_macro", "val_f1_macro", "val_predictive_loss", "best_epoch",
+    "epochs_completed", "parameters", "fit_seconds",
+]
+resultados_ep3[columnas_ep3]
 """
     ),
     markdown(
         """
-### Pendiente de implementacion de Jenaro
+### Candidatos congelados con validacion
 
-- Incorporar funciones reutilizables para MLP y CNN optimizadas.
-- Ejecutar Dropout, L2, Batch Normalization, augmentation y learning rate
-  segun el plan realmente aprobado.
-- Exportar `resultados_experimentos.csv`, curvas y
-  `seleccion_modelos.json`.
-- Documentar por que se selecciona cada configuracion antes de usar test.
+El manifiesto contiene los dos candidatos, sus metricas y las huellas de los
+pesos entregados para la evaluacion posterior. Las curvas por configuracion
+se conservan en `images/ep3/`.
+"""
+    ),
+    code(
+        """
+from IPython.display import Image, display
+
+candidatos_ep3 = pd.DataFrame(seleccion_ep3["models"].values())
+display(candidatos_ep3[["modelo", "id", "val_f1_macro", "val_predictive_loss", "path", "sha256"]])
+for ruta_curva in candidatos_ep3["curve_path"]:
+    display(Image(filename=str(ROOT / ruta_curva)))
 """
     ),
     markdown(
@@ -338,7 +373,7 @@ validacion externa con consentimiento, diversidad y supervision humana.
 ## 7. Lista de cierre
 
 - [ ] Todas las celdas ejecutan sin errores.
-- [ ] Las configuraciones se seleccionaron con validacion.
+- [x] Las configuraciones se seleccionaron con validacion.
 - [ ] El test se uso despues de congelar los modelos.
 - [ ] Informe, notebook, README y PPT muestran los mismos resultados.
 - [ ] Las tablas indican fuente, corrida y semilla.

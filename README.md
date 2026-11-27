@@ -30,9 +30,9 @@ Entregables base:
 - [Base de la presentacion EP3](presentation/base_ep3.md).
 - [Descargar PowerPoint base EP3](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
 
-Los resultados historicos de EP1 y EP2 se usan como linea base. Los nuevos
-resultados de EP3 deben completarse solo despues de ejecutar los experimentos;
-el equipo no debe reemplazar campos pendientes con cifras estimadas.
+Los resultados historicos de EP1 y EP2 sirven de contexto. Para comparar las
+variantes, la EP3 vuelve a entrenar ambas referencias en el mismo entorno y
+usa el mismo conjunto de validacion para las nueve configuraciones.
 
 ### Reparto EP3 y orden de trabajo
 
@@ -70,6 +70,27 @@ python scripts\auditar_datos_ep3.py --project-root .
 - [Auditoria de datos](reports/ep3/auditoria_datos.json).
 - [Comparacion train-test](reports/ep3/comparacion_distribuciones.csv).
 - [Grafico de distribuciones](images/ep3/distribucion_train_test.png).
+
+### Experimentos de Jenaro y entrega a Jason
+
+- [Resultados de las nueve configuraciones](reports/ep3/resultados_experimentos.csv)
+  y [curvas por configuracion](images/ep3/).
+- [Manifiesto de seleccion](reports/ep3/seleccion_modelos.json), con el criterio
+  de validacion, las rutas de los modelos y sus huellas SHA-256.
+- [Diapositivas 4 a 6](presentation/archivos/Jenaro_EP3_Diapositivas_4_a_6.pptx)
+  y [guion](presentation/guion_ep3.md).
+
+El bloque 4 del notebook muestra las evidencias publicadas. Para recalcularlas,
+instala `requirements-ep3.txt` y ejecuta desde la raiz:
+
+```powershell
+python scripts/train_ep3.py
+```
+
+El entrenamiento usa la particion estratificada del CSV de entrenamiento. Para
+evaluar los candidatos congelados, Jason debe cargar los dos `.keras` de
+`models/ep3/` y usar el orden de clases registrado en el manifiesto. Asi evalua
+la misma corrida sin reentrenar ni cambiar la seleccion.
 
 ## Problema y dataset
 

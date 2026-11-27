@@ -57,12 +57,17 @@ reports/*
 !images/cnn_gradcam_by_class.png
 !images/mlp_cnn_comparison.png
 
-# Evidencias nuevas de la EP3. Los modelos entrenados siguen siendo locales.
+# Evidencias de EP3. Versionar solo los pesos congelados para entregar a Jason.
 !reports/ep3/
 !reports/ep3/**
+reports/ep3/experiment_state.json
 !images/ep3/
 !images/ep3/**
 output/ep3/models/
+!models/ep3/
+models/ep3/*
+!models/ep3/mlp_selected.keras
+!models/ep3/cnn_selected.keras
 
 # Revision individual EP2: evidencias pequenas, modelo reconstruible local.
 output/jenaro_ep2/models/

@@ -5,14 +5,19 @@ archivos historicos de EP1 y EP2 no deben sobrescribirse.
 
 ## Archivos esperados
 
-- `plan_experimentos.csv`: configuraciones planificadas y responsable.
+- `plan_experimentos.csv`: factores comparados, condiciones comunes y responsable.
 - `resultados_experimentos.csv`: metricas de entrenamiento y validacion de
   todas las configuraciones.
+- `histories/`: historial por epoca para las nueve configuraciones.
 - `seleccion_modelos.json`: criterio y configuracion elegida antes del test.
 - `metricas_test_final.csv`: evaluacion unica de MLP y CNN seleccionadas.
 - `metricas_por_clase.csv`: precision, recall, F1 y soporte por letra.
 - `auditoria_sesgos.md`: alcance, sesgos observables, limitaciones y medidas.
 - `reproducibilidad.json`: semillas, versiones, hashes y entorno.
+
+Las curvas de cada corrida estan en `images/ep3/`. El directorio `models/ep3/`
+contiene los dos modelos elegidos, listos para evaluacion. `seleccion_modelos.json`
+registra las huellas de esos archivos para identificar los pesos exactos.
 
 ## Reglas de evidencia
 

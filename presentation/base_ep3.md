@@ -1,10 +1,12 @@
 # Presentacion base EP3 - 10 minutos
 
-Esta presentacion corresponde solo a la EP3. Las cifras nuevas de optimizacion
-se agregan despues de ejecutar los experimentos; no deben estimarse.
+Esta presentacion corresponde solo a la EP3. El bloque de Jenaro tiene tres
+diapositivas listas para integrar en la base. Las cifras de evaluacion final
+se agregan despues de que Jason evalue los candidatos congelados.
 
 - Presentacion editable en Spaces: `page_dae7ac4904e4819195506bf43487e57d`.
 - [Descargar base en formato PowerPoint](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
+- [Descargar diapositivas 4 a 6 de Jenaro](archivos/Jenaro_EP3_Diapositivas_4_a_6.pptx).
 - La version base incluye notas del presentador con responsable y tiempo.
 
 ## Diapositiva 1 - Problema y objetivo (Gonzalo, 00:00-01:00)
@@ -41,9 +43,9 @@ Visual: `images/ep3/distribucion_train_test.png`.
 
 ## Diapositiva 4 - Regularizacion aplicada (Jenaro, 03:20-04:20)
 
-- Lineas base historicas: MLP de EP1 y CNN de EP2.
-- Tecnicas candidatas: Dropout, Early Stopping, Batch Normalization, L2 y
-  aumento de datos cuando corresponda.
+- Referencias reentrenadas: arquitecturas MLP de EP1 y CNN de EP2.
+- Factores comparados: Dropout, Batch Normalization, L2, aumento de datos y
+  tasa de aprendizaje inicial. Early Stopping es comun a todas las corridas.
 - Explicar que problema controla cada tecnica y por que se probo.
 
 Visual: matriz tecnica-problema esperado.
@@ -52,7 +54,8 @@ Visual: matriz tecnica-problema esperado.
 
 - Mantener el mismo split, semilla y criterio de evaluacion.
 - Cambiar un hiperparametro a la vez respecto de la linea base.
-- Seleccionar por F1 macro de validacion y `val_loss`.
+- Seleccionar por F1 macro de validacion y desempatar por perdida predictiva
+  de validacion, calculada sin penalizacion L2.
 - Registrar tambien configuraciones que no mejoraron.
 - No mirar test durante la seleccion.
 
@@ -61,10 +64,11 @@ Visual: tabla resumida desde `reports/ep3/resultados_experimentos.csv`.
 ## Diapositiva 6 - Configuraciones seleccionadas (Jenaro, 05:25-06:35)
 
 - Mostrar la mejor configuracion MLP y la mejor CNN segun validacion.
-- Comparar curvas de aprendizaje, brecha y costo.
+- Comparar curvas de aprendizaje, perdida predictiva y costo de entrenamiento.
 - Justificar cada hiperparametro elegido con evidencia.
 
-Visual pendiente: curvas y tabla final generadas por Jenaro.
+Visual: curvas de aprendizaje y resumen de los dos candidatos, con los pesos
+identificados en `reports/ep3/seleccion_modelos.json`.
 
 ## Diapositiva 7 - Evaluacion final (Jason, 06:40-07:30)
 

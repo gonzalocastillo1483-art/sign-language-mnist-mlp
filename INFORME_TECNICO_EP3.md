@@ -6,10 +6,9 @@
 **Dataset:** Sign Language MNIST  
 **Rama de trabajo:** `ep3-optimizacion`
 
-> **Estado del documento:** base tecnica completa para EP3. Los resultados de
-> EP1 y EP2 se presentan como evidencia historica verificada. Las tablas
-> marcadas como **Pendiente EP3** deben completarse con salidas reales del
-> notebook antes de la entrega. No deben reemplazarse con valores estimados.
+> **Estado del documento:** bloques de datos y experimentacion completados.
+> La evaluacion final de los dos candidatos congelados, la auditoria de
+> errores y el cierre grupal quedan pendientes.
 
 ## 1. Problema de negocio, objetivos y KPIs
 
@@ -53,7 +52,7 @@ generalizacion, interpretabilidad y trazabilidad.
 | Accuracy de test | Rendimiento global | Complementa F1, pero no se usa sola para seleccionar el modelo. |
 | F1 minimo por clase | Riesgo de clases debiles | Identifica letras con desempeno sustancialmente menor al promedio. |
 | Brecha validacion-test | Generalizacion | Una brecha menor indica comportamiento mas consistente entre particiones. |
-| `val_loss` | Seleccion durante entrenamiento | Permite elegir configuraciones sin consultar el test. |
+| F1 macro y perdida predictiva de validacion | Seleccion de variantes | Se prioriza F1 macro y se desempata por menor entropia cruzada predictiva, calculada sin penalizacion L2. |
 | Parametros y tiempo de entrenamiento | Costo tecnico | Se reportan como restricciones, no como unica medida de eficiencia. |
 | Auditoria XAI | Transparencia | Revisa si las regiones destacadas son coherentes con la mano y sus contornos. |
 
@@ -206,69 +205,212 @@ python scripts\auditar_datos_ep3.py --project-root .
 
 ## 5. Regularizacion
 
-### 5.1 Linea base historica
+### 5.1 Referencias y comparacion controlada
 
-La CNN de EP2 ya incluye:
+Se reutilizan la arquitectura MLP C_grande de EP1 y la CNN de EP2 como punto de
+partida. Sus resultados historicos se conservan como antecedentes. Para medir
+los cambios de EP3, MLP-0 y CNN-0 se entrenan de nuevo con el mismo protocolo
+que sus variantes; los tiempos y metricas historicos no sustituyen esas dos
+corridas de referencia.
 
-- Dropout 0,25 despues del segundo bloque convolucional;
-- Dropout 0,40 antes de la salida;
-- Early Stopping sobre `val_loss`;
-- ReduceLROnPlateau;
-- restauracion de los mejores pesos.
+La CNN base conserva Dropout 0,25 tras el segundo pooling y 0,40 antes de la
+salida. La MLP base no incorpora Dropout. Las variantes cambian una tecnica o
+un hiperparametro respecto de su referencia de la misma arquitectura, sin
+acumular las mejoras de experimentos anteriores.
 
-La MLP historica seleccionada no utiliza Dropout, lo que entrega una base util
-para medir el efecto de regularizacion adicional.
+### 5.2 Tecnicas y efectos que se contrastan
 
-### 5.2 Tecnicas a evaluar
-
-| Tecnica | Hipotesis | Precaucion |
+| Tecnica | Configuraciones | Hipotesis y evidencia requerida |
 | --- | --- | --- |
-| Dropout | Puede reducir dependencia entre activaciones. | Un valor alto puede causar subajuste. |
-| Early Stopping | Evita continuar cuando `val_loss` deja de mejorar. | La paciencia se mantiene fija al comparar. |
-| Data Augmentation | Puede mejorar robustez ante pequenas variaciones. | No se usa flip horizontal sin justificar su efecto semantico. |
-| Batch Normalization | Puede estabilizar activaciones y entrenamiento. | Se compara con igual presupuesto de epocas. |
-| L2 | Penaliza pesos grandes y puede mejorar generalizacion. | Se prueba una intensidad pequena y documentada. |
+| Dropout | MLP-1 frente a MLP-0 | Anular activaciones durante entrenamiento puede reducir coadaptacion. Se contrastan curvas y metricas de validacion; no se presupone una mejora. |
+| L2 | MLP-2 frente a MLP-0; CNN-3 frente a CNN-0 | Penalizar pesos grandes puede reducir complejidad. Se separa la perdida predictiva de la penalizacion para que la comparacion sea justa. |
+| Batch Normalization | MLP-3 frente a MLP-0; CNN-2 frente a CNN-0 | Normalizar activaciones puede estabilizar el entrenamiento. Se registran tambien su costo y parametros adicionales. |
+| Data Augmentation | CNN-1 frente a CNN-0 | Una politica moderada de transformaciones durante train puede mejorar tolerancia a variaciones. El efecto corresponde a la politica completa, no a una transformacion aislada. |
+| Early Stopping | Protocolo comun | Monitoriza validacion y restaura mejores pesos. Al mantenerse fijo no se afirma haber medido su efecto aislado frente a entrenar sin el callback. |
+| ReduceLROnPlateau | Protocolo comun | Reduce el paso de aprendizaje ante estancamiento; se registra lo ocurrido, distinguiendo configuracion de ejecucion efectiva. |
 
-Las transformaciones de augmentation propuestas son rotacion, traslacion y
-zoom moderados. Deben conservar la legibilidad de la sena.
+En MLP-1 se aplica Dropout 0,25 despues de cada una de las tres capas ocultas
+(512, 256 y 128 neuronas). MLP-2 penaliza solo los kernels de esas capas
+ocultas. CNN-3 penaliza los kernels de las tres convoluciones y Dense 128.
+L2 vale 0,0001; no penaliza sesgos ni la salida softmax.
 
-> **Pendiente EP3 - Jenaro:** documentar las tecnicas realmente ejecutadas y
-> retirar de esta tabla cualquier tecnica que no tenga evidencia experimental.
+MLP-3 incorpora Batch Normalization entre cada Dense oculta y ReLU. CNN-2 la
+incorpora entre cada convolucion y ReLU, sin agregarla a Dense 128. Se
+conservan los sesgos para que el factor de cambio sea incorporar BN.
+
+CNN-1 activa una politica fija de rotacion con factor 0,03 (hasta unos 10,8
+grados en cada sentido) y traslacion 0,08 en ambos ejes (hasta unos 2,24
+pixeles). Usa relleno reflect e interpolacion bilineal, sin flip. El efecto se
+atribuye a esta politica conjunta; no se separa cuanto aporta cada operacion.
+
+Dropout y aumento de datos operan durante entrenamiento; validacion se evalua
+sin esas perturbaciones. Una curva de validacion mejor que train puede
+reflejar esa diferencia y el momento de medicion, sin demostrar por si sola
+una ausencia de sobreajuste. Batch Normalization tambien distingue su
+comportamiento entre entrenamiento y evaluacion.
+
+### 5.3 Perdida predictiva y penalizacion L2
+
+La perdida de Keras puede sumar a la crossentropy las penalizaciones L2 de los
+pesos. Por eso el `val_loss` total de una configuracion con L2 no es
+intercambiable con el de otra sin esa penalizacion. Para comparar modelos se
+calcula tambien crossentropy predictiva sobre las mismas imagenes de
+validacion, con los pesos restaurados y sin sumar regularizacion. La
+penalizacion y la perdida total se conservan como evidencia separada.
+
+Los callbacks monitorizan `val_predictive_loss`: Early Stopping tiene
+paciencia 4 y restaura los mejores pesos; ReduceLROnPlateau tiene paciencia 2
+y divide la tasa por dos. Ambos mantienen la misma definicion predictiva en
+todas las configuraciones. No se equipara una diferencia de penalizacion con
+una diferencia de calidad predictiva.
 
 ## 6. Optimizacion controlada e hiperparametros
 
-### 6.1 Protocolo experimental
+### 6.1 Diseno y matriz experimental
 
-1. Mantener datos, split, semilla, batch y presupuesto de epocas.
-2. Cambiar un hiperparametro a la vez respecto de la linea base.
-3. Registrar todas las configuraciones, incluyendo resultados peores.
-4. Seleccionar por F1 macro de validacion y `val_loss`.
-5. Usar brecha de generalizacion, parametros y tiempo como criterios
-   secundarios.
-6. Evaluar el test solo despues de congelar la configuracion elegida.
+El bloque de Jenaro se limita a entrenamiento y validacion. La evaluacion del
+test oficial corresponde al bloque posterior de Jason, una vez congeladas
+las configuraciones. Se conservan el split estratificado con semilla 42, la
+normalizacion, las 24 clases, el formato de cada arquitectura, batch 128,
+Adam y un presupuesto maximo de 20 epocas. El learning rate inicial es 0,001,
+salvo en el experimento que cambia expresamente ese valor. Se fijan tambien
+semillas de inicializacion por capa dentro de cada familia y se ejecutan las
+corridas en el mismo entorno de CPU, con cuatro hilos intraoperacion y uno
+interoperacion.
 
-El plan versionado se encuentra en `reports/ep3/plan_experimentos.csv`.
+| ID | Arquitectura | Cambio respecto de su referencia |
+| --- | --- | --- |
+| MLP-0 | MLP | Referencia reentrenada sin Dropout, L2 ni Batch Normalization. |
+| MLP-1 | MLP | Dropout 0,25. |
+| MLP-2 | MLP | L2 0,0001. |
+| MLP-3 | MLP | Batch Normalization activada. |
+| CNN-0 | CNN | Referencia reentrenada con regularizacion base de EP2. |
+| CNN-1 | CNN | Politica de Data Augmentation activada. |
+| CNN-2 | CNN | Batch Normalization activada. |
+| CNN-3 | CNN | L2 0,0001. |
+| CNN-4 | CNN | Learning rate inicial 0,0005. |
 
-### 6.2 Resultados de optimizacion
+Es una busqueda controlada de nueve configuraciones, no una exploracion de
+todas las combinaciones posibles. Mantener un factor de cambio permite
+interpretar cada diferencia respecto de su referencia. No identifica
+interacciones entre tecnicas ni demuestra que el mejor candidato encontrado
+sea un optimo global.
 
-| ID | Modelo | Cambio | F1 macro validacion | `val_loss` | Parametros | Tiempo | Estado |
-| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| MLP-0 | MLP | Linea base EP1 | 1,0000 | 0,00244 | 569.240 | 31,45 s | Historico |
-| MLP-1 | MLP | Dropout 0,25 | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| MLP-2 | MLP | L2 0,0001 | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| MLP-3 | MLP | Batch Normalization | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| CNN-0 | CNN | Linea base EP2 | 1,0000 | 0,0000243 | 243.352 | 137,20 s | Historico |
-| CNN-1 | CNN | Data Augmentation | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| CNN-2 | CNN | Batch Normalization | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| CNN-3 | CNN | L2 0,0001 | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
-| CNN-4 | CNN | Learning rate 0,0005 | Pendiente | Pendiente | Pendiente | Pendiente | EP3 |
+### 6.2 Resultados de las nueve configuraciones
 
-Los valores historicos no son resultados nuevos de EP3. Sirven como linea base
-y deben conservar su procedencia.
+Las nueve corridas EP3 estan completas. La fuente es
+[resultados_experimentos.csv](reports/ep3/resultados_experimentos.csv), con
+configuracion, metricas de validacion, tiempos, hashes y deltas respecto de
+cada referencia. Las cifras se obtuvieron despues de guardar y recargar los
+checkpoints. No son resultados de test ni metricas historicas reutilizadas.
 
-> **Pendiente EP3 - Jenaro:** reemplazar los campos pendientes desde
-> `reports/ep3/resultados_experimentos.csv`, incluir curvas y escribir la
-> justificacion de las dos configuraciones seleccionadas antes de test.
+| ID | F1 macro val | CE predictiva val | Penalizacion L2 | Perdida total val |
+| --- | ---: | ---: | ---: | ---: |
+| MLP-0 | 1,000000 | 0,003712040 | 0,000000000 | 0,003712040 |
+| MLP-1 | 0,964444 | 0,130865589 | 0,000000000 | 0,130865589 |
+| MLP-2 | 1,000000 | 0,005669938 | 0,067032710 | 0,072702631 |
+| MLP-3 | 1,000000 | 0,000100632 | 0,000000000 | 0,000100632 |
+| CNN-0 | 1,000000 | 0,000047780 | 0,000000000 | 0,000047780 |
+| CNN-1 | 0,999620 | 0,002788004 | 0,000000000 | 0,002788004 |
+| CNN-2 | 1,000000 | 0,000014559 | 0,000000000 | 0,000014559 |
+| CNN-3 | 1,000000 | 0,000163709 | 0,061837122 | 0,062000830 |
+| CNN-4 | 1,000000 | 0,000501503 | 0,000000000 | 0,000501503 |
+
+| ID | Epocas / mejor epoca | Parametros totales | Entrenables | Tiempo fit | Curva |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MLP-0 | 20 / 20 | 569.240 | 569.240 | 35,23 s | [Ver](images/ep3/curvas_MLP-0.png) |
+| MLP-1 | 20 / 19 | 569.240 | 569.240 | 43,08 s | [Ver](images/ep3/curvas_MLP-1.png) |
+| MLP-2 | 20 / 20 | 569.240 | 569.240 | 41,90 s | [Ver](images/ep3/curvas_MLP-2.png) |
+| MLP-3 | 20 / 20 | 572.824 | 571.032 | 45,18 s | [Ver](images/ep3/curvas_MLP-3.png) |
+| CNN-0 | 20 / 20 | 243.352 | 243.352 | 218,77 s | [Ver](images/ep3/curvas_CNN-0.png) |
+| CNN-1 | 20 / 18 | 243.352 | 243.352 | 238,36 s | [Ver](images/ep3/curvas_CNN-1.png) |
+| CNN-2 | 20 / 18 | 244.248 | 243.800 | 325,07 s | [Ver](images/ep3/curvas_CNN-2.png) |
+| CNN-3 | 20 / 20 | 243.352 | 243.352 | 216,01 s | [Ver](images/ep3/curvas_CNN-3.png) |
+| CNN-4 | 20 / 20 | 243.352 | 243.352 | 228,13 s | [Ver](images/ep3/curvas_CNN-4.png) |
+
+Todos los modelos completaron las 20 epocas; no hubo parada anticipada.
+EarlyStopping si restauro los mejores pesos. La columna de mejor epoca indica
+ese checkpoint, contado desde uno, y puede diferir de la ultima epoca. El
+tiempo mide `fit`, no el proceso completo de exportacion y auditoria. Los
+parametros totales incluyen las estadisticas no entrenables de Batch
+Normalization; no equivalen a todos los pesos entrenables ni incluyen el
+estado de Adam.
+
+Las condiciones y versiones quedan registradas en
+[reproducibilidad.json](reports/ep3/reproducibilidad.json). Los historiales
+individuales estan en `reports/ep3/histories/` y las curvas se enlazan en la
+tabla. La serie train es el promedio de lotes durante el ajuste, con pesos
+cambiantes y las perturbaciones activas; validacion se mide al final de la
+epoca en modo inferencia. Esa diferencia impide interpretar automaticamente
+la separacion entre curvas como sobreajuste.
+
+### 6.3 Seleccion congelada antes de test
+
+La seleccion tiene dos niveles. Dentro de cada corrida se conserva el
+checkpoint con menor `val_predictive_loss`. Entre los candidatos de una misma
+arquitectura se ordena por F1 macro de validacion descendente, perdida
+predictiva ascendente, numero de parametros totales ascendente e identificador.
+Las metricas se vuelven a calcular sobre el checkpoint restaurado; no se usa
+el maximo de accuracy de toda la curva como si describiera esos pesos.
+
+El manifiesto [seleccion_modelos.json](reports/ep3/seleccion_modelos.json)
+registra `status: complete`, nueve configuraciones, `test_opened: false` y
+`frozen_before_test: true`, junto con las configuraciones y hashes de los dos
+modelos entregados a Jason.
+
+| Arquitectura | Candidata | F1 macro val | CE predictiva val | Mejor epoca | Archivo |
+| --- | --- | ---: | ---: | ---: | --- |
+| MLP | MLP-3, Batch Normalization | 1,000000 | 0,000100632 | 20 | [MLP seleccionada](models/ep3/mlp_selected.keras) |
+| CNN | CNN-2, Batch Normalization | 1,000000 | 0,000014559 | 18 | [CNN seleccionada](models/ep3/cnn_selected.keras) |
+
+En MLP, la referencia, L2 y BN empatan en F1 macro 1,0. BN reduce la CE
+predictiva de 0,003712040 a 0,000100632. Sus curvas alcanzan por primera vez
+accuracy de validacion 1,0 en la epoca 2, frente a la 12 de la referencia y la
+18 de L2. Esto muestra convergencia mas temprana en epocas; no una reduccion
+del tiempo total de fit, que pasa de 35,23 a 45,18 segundos. Los parametros
+totales aumentan de 569.240 a 572.824, de los cuales 571.032 son entrenables.
+
+En CNN, BN tambien empata en F1 macro 1,0 con su referencia, pero reduce CE
+predictiva de 0,000047780 a 0,000014559. El costo sube de 218,77 a 325,07
+segundos y de 243.352 a 244.248 parametros totales, de los cuales 243.800 son
+entrenables. La mejora de la metrica de desempate no se presenta como una
+mejora de accuracy ni como una ventaja sin costo.
+
+### 6.4 Efectos negativos y limites de la seleccion
+
+MLP-1 con Dropout 0,25 obtiene F1 macro 0,964444: -3,56 puntos porcentuales
+respecto de la referencia. Su mejor checkpoint es la epoca 19. Las curvas no
+permiten atribuir el resultado a una causa unica ni descartar que otro
+presupuesto de entrenamiento cambie el desenlace. El resultado se conserva y
+no se selecciona en este protocolo.
+
+CNN-1 con augmentation obtiene F1 0,999620 en el checkpoint de la epoca 18.
+Alguna epoca de su curva alcanza accuracy de validacion 100%, pero el
+checkpoint se fijo por menor CE predictiva. La fila final informa las
+metricas de esos pesos, sin contradiccion con el maximo de la curva. La
+politica no supera la referencia en el criterio declarado sobre este split y
+presupuesto; no se concluye que todo aumento de datos perjudique el modelo.
+
+L2 conserva F1 1,0 en ambas familias, pero no mejora su CE predictiva. En
+MLP-2, la perdida total 0,072702631 se compone de CE 0,005669938 y
+penalizacion 0,067032710. En CNN-3, la perdida total 0,062000830 se compone de
+CE 0,000163709 y penalizacion 0,061837122. Interpretar toda la perdida total
+como error predictivo exageraria la diferencia entre modelos. CNN-4, con
+learning rate 0,0005, tampoco mejora a la referencia: conserva F1 1,0 con CE
+0,000501503.
+
+Siete de las nueve configuraciones empatan en F1 macro 1,0. Esa saturacion
+limita lo que accuracy y F1 permiten distinguir y hace efectivo el desempate
+por CE. Una perdida menor ordena estas corridas de validacion; no demuestra
+por si sola mejor generalizacion externa, calibracion fuera del dataset ni
+significancia estadistica. Se utilizo una unica semilla y un conjunto acotado
+de cambios, sin estimar dispersion ni explorar todas sus combinaciones.
+
+Los dos checkpoints y sus metadatos quedan congelados para la evaluacion,
+auditoria y XAI de Jason. Este bloque no abre el CSV de test ni presenta
+metricas nuevas de test. El [handoff de Jenaro](reports/ep3/jenaro_entrega.md)
+detalla la carga, el orden de clases y las precauciones para interpretar los
+artefactos.
 
 ## 7. Evaluacion y auditoria del modelo
 
@@ -446,10 +588,9 @@ notebooks/04_sign_language_mnist_ep3_pipeline.ipynb
 Los tres integrantes deben revisar el notebook completo, las cifras del
 informe y la presentacion, y estar preparados para preguntas cruzadas.
 
-El bloque de Gonzalo esta completado y versionado. Jenaro puede comenzar desde
-el plan experimental sin volver a preparar ni dividir los datos. Jason debe
-usar las configuraciones congeladas por validacion y considerar los cambios de
-distribucion por clase al interpretar las metricas finales.
+Los bloques de Gonzalo y Jenaro estan versionados. Jason debe usar las
+configuraciones congeladas en `reports/ep3/seleccion_modelos.json` y considerar
+los cambios de distribucion por clase al interpretar las metricas finales.
 
 ## Referencias internas
 

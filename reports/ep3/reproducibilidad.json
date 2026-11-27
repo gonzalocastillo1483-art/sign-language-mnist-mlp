@@ -1,0 +1,181 @@
+{
+  "runner_sha256": "28d4c4d520977139951062a1e4a9984cf76dd91ba4cee5a76eb539004ff6b5a4",
+  "seed": 42,
+  "epochs_requested": 20,
+  "batch_size": 128,
+  "configurations": [
+    {
+      "id": "MLP-0",
+      "modelo": "MLP",
+      "cambio_controlado": "linea_base",
+      "valor": "C_grande_EP1"
+    },
+    {
+      "id": "MLP-1",
+      "modelo": "MLP",
+      "cambio_controlado": "dropout",
+      "valor": 0.25
+    },
+    {
+      "id": "MLP-2",
+      "modelo": "MLP",
+      "cambio_controlado": "L2",
+      "valor": 0.0001
+    },
+    {
+      "id": "MLP-3",
+      "modelo": "MLP",
+      "cambio_controlado": "batch_normalization",
+      "valor": "activada"
+    },
+    {
+      "id": "CNN-0",
+      "modelo": "CNN",
+      "cambio_controlado": "linea_base",
+      "valor": "CNN_EP2"
+    },
+    {
+      "id": "CNN-1",
+      "modelo": "CNN",
+      "cambio_controlado": "data_augmentation",
+      "valor": "activada"
+    },
+    {
+      "id": "CNN-2",
+      "modelo": "CNN",
+      "cambio_controlado": "batch_normalization",
+      "valor": "activada"
+    },
+    {
+      "id": "CNN-3",
+      "modelo": "CNN",
+      "cambio_controlado": "L2",
+      "valor": 0.0001
+    },
+    {
+      "id": "CNN-4",
+      "modelo": "CNN",
+      "cambio_controlado": "learning_rate",
+      "valor": 0.0005
+    }
+  ],
+  "versions": {
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "train_csv_sha256": "4c2897f19fab2b0ae2a7e4fa82e969043315d9f3a1a9cc0948b576bf1189a7e5",
+  "train_indices_sha256": "a47654dd265ca37c103faee8fb5f4242dc6ebe20771f7f714c263ea3fc984d48",
+  "validation_indices_sha256": "f908f6137acb1f4b8c4b0ff8f6ac1545e51419eeb1eb52da38428091e558bf29",
+  "train_images": 21964,
+  "validation_images": 5491,
+  "normalization": "float32 pixels / 255.0",
+  "class_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "class_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+  ],
+  "test_opened": false,
+  "initializer": "GlorotUniform, explicit seed=42+layer_number (base seed configurable)",
+  "early_stopping": {
+    "monitor": "val_predictive_loss",
+    "patience": 4,
+    "min_delta": 0,
+    "restore_best_weights": true
+  },
+  "reduce_lr": {
+    "monitor": "val_predictive_loss",
+    "patience": 2,
+    "min_delta": 0.0001,
+    "factor": 0.5,
+    "min_lr": 1e-05
+  },
+  "augmentation": {
+    "rotation_factor": 0.03,
+    "rotation_degrees": [
+      -10.8,
+      10.8
+    ],
+    "translation_height_factor": 0.08,
+    "translation_width_factor": 0.08,
+    "fill_mode": "reflect",
+    "interpolation": "bilinear",
+    "horizontal_flip": false
+  },
+  "L2": "0.0001 on hidden Dense kernels (MLP); Conv2D and Dense128 kernels (CNN); no biases/output penalty",
+  "batch_normalization": "between hidden Dense/Conv and ReLU; keep biases; CNN Dense128 unchanged",
+  "dropout": "MLP-1: 0.25 after each hidden ReLU; CNN all variants retain 0.25 after pool2 and 0.40 after Dense128",
+  "selection_order": [
+    "validation F1 macro descending",
+    "validation predictive loss ascending",
+    "parameters ascending",
+    "configuration ID ascending"
+  ],
+  "checkpoint": "minimum validation predictive loss within each run; evaluated after .keras save/reload",
+  "train_curve_semantics": "batch averages during optimization with Dropout/augmentation active; not clean end-of-epoch inference",
+  "devices": [
+    "/physical_device:CPU:0:CPU"
+  ],
+  "threads": {
+    "intra_op": 4,
+    "inter_op": 1
+  },
+  "protocol_fingerprint": "2feaa37588de250fdc5390661a0a935ccf16eb71c4d86a23c03f22188b684727",
+  "status": "complete",
+  "selected_model_sha256": {
+    "MLP": "f1571ff8d2027a8ca67da55475913ec8329415e6f4aafdef36e6734efc0a17d9",
+    "CNN": "3916c8a09790b7632fb8ad1e53703263efc4e96efa6651c6b324146039473368"
+  }
+}

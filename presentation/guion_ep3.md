@@ -45,23 +45,46 @@ dataset.
 
 ### Diapositiva 4 - 60 segundos
 
-Partimos de las lineas base historicas de la MLP y la CNN. Probamos tecnicas de
-regularizacion para reducir sobreajuste: Dropout, Early Stopping, Batch
-Normalization, penalizacion L2 y aumento de datos cuando corresponde. Cada
-tecnica se incluye por una razon concreta y se compara con su linea base.
+Reentrenamos las dos arquitecturas base en el mismo entorno. En total
+registramos nueve configuraciones: las dos bases y siete cambios controlados.
+En la MLP probamos Dropout, L2 y Batch Normalization. En la CNN probamos aumento
+de datos, Batch Normalization, L2 y una tasa de aprendizaje menor. Cada
+variante modifica una decision respecto de su propia base, sin acumular las
+demas mejoras. Asi podemos relacionar el resultado con el cambio probado.
+Mantenemos el mismo split, semilla 42, batch de 128 y un maximo de veinte
+epocas. Todas las configuraciones comparten EarlyStopping con paciencia cuatro
+y reduccion de tasa con paciencia dos. Ambos observan la perdida predictiva
+de validacion. Las tecnicas son hipotesis que contrastamos con resultados, no
+mejoras garantizadas.
 
 ### Diapositiva 5 - 65 segundos
 
-La optimizacion se realizo de forma controlada: mismo split, misma semilla y
-mismo criterio de evaluacion. Cambiamos un hiperparametro a la vez y registramos
-tanto mejoras como resultados negativos. La seleccion se hizo con F1 macro de
-validacion y perdida de validacion; no usamos test para elegir.
+Esta tabla reune las nueve configuraciones, incluidas las que rindieron peor.
+Cada resultado corresponde al modelo guardado y recargado, evaluado sobre los
+mismos 5.491 ejemplos de validacion. El criterio principal es F1 macro, que da
+el mismo peso a cada letra. Para desempatar usamos la perdida predictiva de
+validacion. Esta distincion importa con L2: la perdida total incorpora una
+penalizacion que cambia entre configuraciones, por lo que comparamos la
+entropia cruzada sin esa penalizacion. Si tambien empatan, priorizamos menos
+parametros totales y finalmente el identificador. Conservamos suficientes
+decimales para distinguir los resultados. Dentro de cada corrida conservamos
+el checkpoint de menor entropia cruzada, aunque otra epoca tenga mayor
+accuracy. El tiempo corresponde al entrenamiento. La seleccion usa
+validacion y deja el test para la evaluacion final del siguiente bloque.
 
 ### Diapositiva 6 - 70 segundos
 
-[Completar con las dos configuraciones realmente seleccionadas, sus curvas y
-la justificacion de los hiperparametros. No memorizar cifras hasta que el CSV
-de resultados este versionado y coincida con el informe.]
+Seleccionamos MLP tres y CNN dos, ambas con Batch Normalization. Guardamos
+los pesos de la época veinte en MLP y dieciocho en CNN. Las dos alcanzan F1
+macro uno, igual que sus referencias. El desempate corresponde a la menor
+pérdida predictiva de validación, sin sumar la penalización L2. En la MLP baja
+aproximadamente de 0,0037 a 0,0001; la CNN también reduce esa pérdida frente a
+su base. Las curvas muestran el proceso, con train medido durante el ajuste y
+validación en modo inferencia. Aceptamos un costo: la MLP pasa de 35 a 45
+segundos y la CNN de 219 a 325. Conservamos también los resultados negativos
+de Dropout y augmentation. Como F1 está saturado, no afirmamos mejor accuracy
+ni generalización externa. Entregamos los checkpoints seleccionados sin abrir
+test; ahora Jason evaluará su rendimiento final y las limitaciones.
 
 ## Jason Aguilera - diapositivas 7 a 10 (06:40-10:00)
 
