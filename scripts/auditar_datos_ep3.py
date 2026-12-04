@@ -5,11 +5,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.sign_mlp.data import stratified_train_validation_split
 
 
 EXPECTED_LABELS = list(range(0, 9)) + list(range(10, 25))
@@ -30,6 +36,35 @@ def _image_hashes(frame: pd.DataFrame, pixel_columns: list[str]) -> pd.Series:
     return pd.util.hash_pandas_object(
         frame[pixel_columns], index=False, categorize=False
     ).astype("uint64")
+
+
+def audit_split(labels, train_csv_hash: str, manifest_path: Path) -> dict:
+    """Reproduce the row split and compare its fingerprints with the training run."""
+    indices = np.arange(len(labels), dtype=np.int64)
+    train, validation, _, _ = stratified_train_validation_split(indices, labels)
+    overlap = len(np.intersect1d(train, validation))
+    if overlap or len(np.union1d(train, validation)) != len(indices):
+        raise ValueError("Training and validation must partition all training rows.")
+
+    def index_hash(values):
+        return hashlib.sha256(values.astype("<i8", copy=False).tobytes()).hexdigest()
+
+    fingerprints = {
+        "train_csv_sha256": train_csv_hash,
+        "train_indices_sha256": index_hash(train),
+        "validation_indices_sha256": index_hash(validation),
+        "train_images": len(train),
+        "validation_images": len(validation),
+    }
+    matches = None
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        matches = all(manifest.get(key) == value for key, value in fingerprints.items())
+    return {
+        **fingerprints,
+        "shared_row_indices": overlap,
+        "matches_training_manifest": matches,
+    }
 
 
 def audit_data(project_root: Path) -> dict:
@@ -97,8 +132,13 @@ def audit_data(project_root: Path) -> dict:
     distribution.to_csv(
         report_dir / "comparacion_distribuciones.csv", index=False
     )
+    train_csv_hash = sha256_file(train_path)
+    split = audit_split(
+        train["label"].to_numpy(), train_csv_hash, report_dir / "reproducibilidad.json"
+    )
 
     audit = {
+        "particion": split,
         "esquema": {
             "filas_train": int(len(train)),
             "filas_test": int(len(test)),
@@ -137,7 +177,7 @@ def audit_data(project_root: Path) -> dict:
             ),
         },
         "trazabilidad": {
-            "sha256_train": sha256_file(train_path),
+            "sha256_train": train_csv_hash,
             "sha256_test": sha256_file(test_path),
             "semilla_split": 42,
             "normalizacion": "x / 255.0",

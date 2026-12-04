@@ -12,7 +12,7 @@ La rama `main` conserva la entrega MLP. La rama `ep2-cnn` desarrolla la CNN y
 la comparacion objetiva entre ambos modelos. La rama `ep3-optimizacion`
 contiene la optimizacion controlada, la auditoria y la defensa final.
 
-## Entrega EP3
+## Entrega conjunta EP3 y EFT
 
 La EP3 reutiliza el Pipeline de las entregas anteriores. No reconstruye la
 solucion desde cero: compara configuraciones controladas, analiza
@@ -21,14 +21,14 @@ justifica el modelo recomendado.
 
 Entregables base:
 
-- [Informe tecnico EP3](INFORME_TECNICO_EP3.md).
-- [Notebook integrado EP3](notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
+- [Informe tecnico EP3 y EFT](INFORME_TECNICO_EP3.md).
+- [Notebook integrado EP3 y EFT](notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
 - [Reparto de trabajo EP3](presentation/reparto_ep3.md).
 - [Guion base de 10 minutos](presentation/guion_ep3.md).
 - [Plan de experimentos](reports/ep3/plan_experimentos.csv).
 - [Estructura de evidencias](reports/ep3/README.md).
 - [Base de la presentacion EP3](presentation/base_ep3.md).
-- [Descargar PowerPoint base EP3](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
+- [Descargar PowerPoint grupal EP3 y EFT](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
 
 Los resultados historicos de EP1 y EP2 sirven de contexto. Para comparar las
 variantes, la EP3 vuelve a entrenar ambas referencias en el mismo entorno y
@@ -60,7 +60,9 @@ grupo al comenzar y terminar. El detalle completo esta en
 El bloque de problema, KPIs, datos, CRISP-DM, Pipeline, etica y
 reproducibilidad esta completado. La auditoria verifico esquema, nulos, rango
 de pixeles, duplicados, coincidencias entre train/test, soporte por clase y
-hashes SHA-256 de los CSV. Para regenerar las evidencias:
+hashes SHA-256 de los CSV y de los indices del split. Los indices coinciden
+con los registrados en el manifiesto de entrenamiento de la EP3. Para
+regenerar las evidencias:
 
 ```powershell
 python scripts\auditar_datos_ep3.py --project-root .

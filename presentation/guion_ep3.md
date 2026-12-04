@@ -1,45 +1,36 @@
-# Guion base EP3 - 10 minutos
+# Guion EP3 y EFT - 10 minutos
 
 El guion contiene una base oral. Debe actualizarse con los resultados reales
 de Jenaro y Jason antes de ensayar la version final.
 
 ## Gonzalo Castillo - diapositivas 1 a 3 (00:00-03:15)
 
-### Diapositiva 1 - 60 segundos
+### Diapositiva 1 - 55 segundos
 
-Buenas noches. Somos Gonzalo Castillo, Jenaro Marin y Jason Aguilera. En esta
-tercera entrega presentamos la etapa final de nuestro proyecto de
-clasificacion de imagenes de lenguaje de senas. El caso consiste en reconocer
-24 letras estaticas de ASL a partir de imagenes de manos de 28 por 28 pixeles.
-En vez de reconstruir la solucion, reutilizamos el Pipeline de las entregas
-anteriores para optimizarlo, auditarlo y seleccionar tecnicamente entre una
-MLP mejorada y una CNN final. Para decidir consideramos F1 macro, accuracy,
-generalizacion, costo tecnico y explicabilidad.
+El proyecto reconoce una letra del alfabeto ASL a partir de una imagen de una
+mano. Trabajamos con 24 letras estáticas y dejamos fuera J y Z, que requieren
+movimiento. La idea es apoyar ejercicios de práctica con imágenes controladas.
+Para comparar las dos redes, miramos el porcentaje de aciertos y el F1 macro,
+que le da el mismo peso a cada letra.
 
-### Diapositiva 2 - 70 segundos
+### Diapositiva 2 - 65 segundos
 
-Organizamos el trabajo como un Pipeline Integrado siguiendo CRISP-DM. Primero
-definimos el problema y revisamos los datos. Luego mantenemos el mismo split,
-la normalizacion y los formatos que necesita cada modelo. Sobre esa base
-comparamos configuraciones de MLP y CNN con regularizacion y cambios
-controlados de hiperparametros. La validacion se usa para escoger las mejores
-configuraciones y el test queda reservado para la evaluacion final. Finalmente
-auditamos errores, explicabilidad y limitaciones. Esta separacion es importante
-porque evita escoger un modelo que se aprendio indirectamente el conjunto de
-test y mantiene trazabilidad entre cada decision y su evidencia.
+CRISP-DM ordena el trabajo. Definimos el problema, revisamos los datos,
+separamos las particiones y normalizamos los píxeles dividiendo por 255. La
+MLP recibe una lista de píxeles y la CNN conserva las filas y columnas.
+Elegimos las configuraciones con validación y comparamos los candidatos
+congelados en prueba. Revisamos sus errores y explicaciones, y el cierre del
+flujo es una predicción sobre una imagen.
 
-### Diapositiva 3 - 65 segundos
+### Diapositiva 3 - 75 segundos
 
-Trabajamos con Sign Language MNIST. El entrenamiento original contiene 27.455
-imagenes y el test oficial 7.172. Del entrenamiento dejamos 21.964 ejemplos
-para entrenar y 5.491 para validar, manteniendo la distribucion de las 24
-clases. J y Z no aparecen porque sus senas requieren movimiento. No detectamos
-duplicados exactos ni imagenes compartidas entre train y test. Sin embargo, la
-proporcion por letra cambia hasta 3,46 puntos porcentuales: E aumenta y R
-disminuye en test. Esto justifica usar F1 macro y metricas por clase. Ademas,
-el dataset no trae atributos demograficos suficientes para afirmar equidad,
-por lo que nuestro alcance se limita a imagenes estaticas similares a las del
-dataset.
+Con la semilla 42 quedaron 21.964 imágenes para entrenar, 5.491 para validar
+y 7.172 de prueba oficial. Los índices coinciden con los del entrenamiento de
+Jenaro y no hubo coincidencias exactas entre los dos CSV. La E gana 3,46
+puntos de presencia en prueba y la R pierde 2,71. Por eso miramos F1 macro y
+errores por letra. La fuente carece de metadatos demográficos para medir
+equidad entre personas. Con este mismo split, Jenaro explica las pruebas de
+optimización.
 
 ## Jenaro Marin - diapositivas 4 a 6 (03:20-06:35)
 

@@ -42,7 +42,7 @@ notebook = {
 notebook["cells"] = [
     markdown(
         """
-# EP3 - Pipeline Integrado, optimizacion y auditoria
+# EP3 y EFT - Pipeline integrado de clasificacion ASL
 
 **Equipo:** Gonzalo Castillo, Jenaro Marin y Jason Aguilera  
 **Problema:** clasificacion de 24 letras estaticas ASL con Sign Language MNIST
@@ -60,6 +60,10 @@ El objetivo es seleccionar entre una MLP optimizada y una CNN final usando
 F1 macro, accuracy, desempeno por clase, brecha de generalizacion, costo
 tecnico y evidencia de explicabilidad. El alcance corresponde a letras
 estaticas ASL, no a traduccion de lenguaje de senas.
+
+La variante EFT conserva las 24 letras estaticas (A-I y K-Y) y el split
+estratificado propio 80/20 con semilla 42 sobre el CSV original. La prueba
+oficial se conserva como referencia comun.
 """
     ),
     code(
@@ -176,6 +180,8 @@ pd.DataFrame({
         "duplicados exactos train",
         "duplicados exactos test",
         "hashes compartidos train-test",
+        "indices compartidos train-validacion",
+        "particion coincide con manifiesto de entrenamiento",
         "razon maximo/minimo en train",
         "mayor cambio de soporte train-test (pp)",
     ],
@@ -183,6 +189,8 @@ pd.DataFrame({
         data_audit["calidad"]["filas_exactas_duplicadas_train"],
         data_audit["calidad"]["filas_exactas_duplicadas_test"],
         data_audit["calidad"]["hashes_imagen_compartidos_train_test"],
+        data_audit["particion"]["shared_row_indices"],
+        data_audit["particion"]["matches_training_manifest"],
         data_audit["distribucion"]["razon_max_min_train"],
         data_audit["distribucion"]["max_diferencia_train_test_pp"],
     ],
@@ -200,7 +208,10 @@ pd.DataFrame({
 - La composicion por clase cambia entre train y test. La mayor diferencia es
   cercana a 3,46 puntos porcentuales, por lo que F1 macro y metricas por clase
   son necesarias ademas de accuracy.
-- Los hashes SHA-256 y la semilla 42 quedan registrados para trazabilidad.
+- E aumenta 3,46 puntos porcentuales y R disminuye 2,71 en el test oficial.
+- Los hashes SHA-256 de ambos CSV y de los indices del split quedan registrados.
+  La comparacion con el manifiesto verifica que los experimentos utilizaron
+  los mismos datos de entrenamiento e indices.
 
 **Estado del bloque Gonzalo:** datos, EDA, KPIs, CRISP-DM, Pipeline, riesgos y
 reproducibilidad completados.
@@ -210,15 +221,16 @@ reproducibilidad completados.
         """
 ## 3. CRISP-DM y Pipeline Integrado - Gonzalo
 
-1. Comprension del negocio y KPIs.
-2. Comprension de datos y riesgos.
-3. Preparacion comun para MLP y CNN.
-4. Modelamiento y regularizacion.
-5. Seleccion por validacion.
-6. Evaluacion unica en test, auditoria y XAI.
+1. Comprension del negocio: alcance y KPIs del prototipo.
+2. Comprension de datos: carga, EDA, calidad y riesgos.
+3. Preparacion: split reproducible, normalizacion y entrada de MLP y CNN.
+4. Modelamiento: entrenamiento, regularizacion y seleccion por validacion.
+5. Evaluacion: prueba oficial del candidato congelado, auditoria y XAI.
+6. Despliegue: prototipo con una imagen de entrada y su letra predicha.
 
-El Pipeline debe impedir fuga de informacion: el test no se usa para elegir
-hiperparametros.
+La prueba oficial tiene resultados historicos en el proyecto. Se usa para
+comparar las corridas, y una muestra externa aportaria evidencia de
+generalizacion adicional.
 """
     ),
     code(

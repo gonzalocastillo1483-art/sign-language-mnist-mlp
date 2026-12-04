@@ -1,45 +1,48 @@
-# Presentacion base EP3 - 10 minutos
+# Presentación conjunta EP3 y EFT
 
-Esta presentacion corresponde solo a la EP3. El bloque de Jenaro tiene tres
-diapositivas listas para integrar en la base. Las cifras de evaluacion final
-se agregan despues de que Jason evalue los candidatos congelados.
+La presentación grupal usa diez minutos para cubrir las dos rúbricas. Las
+láminas 1 a 3 incluyen el bloque de Gonzalo. El bloque de Jenaro tiene tres
+diapositivas listas para integrar en la base. Las cifras de evaluación final
+se agregan después de que Jason evalúe los candidatos congelados.
 
 - Presentacion editable en Spaces: `page_dae7ac4904e4819195506bf43487e57d`.
 - [Descargar base en formato PowerPoint](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
 - [Descargar diapositivas 4 a 6 de Jenaro](archivos/Jenaro_EP3_Diapositivas_4_a_6.pptx).
 - La version base incluye notas del presentador con responsable y tiempo.
 
-## Diapositiva 1 - Problema y objetivo (Gonzalo, 00:00-01:00)
+## Diapositiva 1 - Problema y objetivo (Gonzalo, 00:00-00:55)
 
 - Clasificar 24 letras estaticas ASL en imagenes de 28 x 28 pixeles.
 - Reutilizar y optimizar el Pipeline de EP1 y EP2.
 - Comparar una MLP optimizada con una CNN final.
 - KPIs: F1 macro, accuracy, brecha de generalizacion, costo y explicabilidad.
 
-Visual: tres bloques conectados: datos, modelos candidatos y seleccion final.
+Portada con el caso, el dataset y las dos arquitecturas.
 
-## Diapositiva 2 - Pipeline Integrado y CRISP-DM (Gonzalo, 01:00-02:10)
+## Diapositiva 2 - Pipeline Integrado y CRISP-DM (Gonzalo, 00:55-02:00)
 
 - Negocio y datos: alcance, calidad y EDA.
 - Preparacion: split estratificado, normalizacion y formato de entrada.
 - Modelado: lineas base MLP/CNN, regularizacion y optimizacion.
 - Evaluacion: validacion para elegir; test solo al final.
 - Auditoria: errores, XAI, sesgos observables y limitaciones.
+- Prototipo: una imagen de entrada y su letra predicha.
 
 Visual: flujo horizontal con las etapas y sus evidencias.
 
-## Diapositiva 3 - Datos, calidad y riesgos (Gonzalo, 02:10-03:15)
+## Diapositiva 3 - Datos, calidad y riesgos (Gonzalo, 02:00-03:15)
 
 - 27.455 imagenes de entrenamiento y 7.172 de test oficial.
 - 24 clases; J y Z no estan presentes porque requieren movimiento.
 - 21.964 ejemplos de entrenamiento y 5.491 de validacion.
-- No se detectaron duplicados exactos ni imagenes compartidas entre los CSV.
+- Cero coincidencias exactas entre CSV. Los indices del split coinciden con
+  el manifiesto de entrenamiento de Jenaro.
 - La proporcion por letra cambia entre train y test hasta 3,458 puntos; E
   aumenta y R disminuye en el test oficial.
 - No hay atributos demograficos para medir equidad entre grupos de personas.
 - El alcance se limita a imagenes estaticas del dataset.
 
-Visual: `images/ep3/distribucion_train_test.png`.
+Visual: `images/ep3/distribucion_clases.png`.
 
 ## Diapositiva 4 - Regularizacion aplicada (Jenaro, 03:20-04:20)
 

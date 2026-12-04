@@ -1,4 +1,13 @@
 {
+  "particion": {
+    "train_csv_sha256": "4c2897f19fab2b0ae2a7e4fa82e969043315d9f3a1a9cc0948b576bf1189a7e5",
+    "train_indices_sha256": "a47654dd265ca37c103faee8fb5f4242dc6ebe20771f7f714c263ea3fc984d48",
+    "validation_indices_sha256": "f908f6137acb1f4b8c4b0ff8f6ac1545e51419eeb1eb52da38428091e558bf29",
+    "train_images": 21964,
+    "validation_images": 5491,
+    "shared_row_indices": 0,
+    "matches_training_manifest": true
+  },
   "esquema": {
     "filas_train": 27455,
     "filas_test": 7172,

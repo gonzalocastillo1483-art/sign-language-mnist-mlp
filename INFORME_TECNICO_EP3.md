@@ -1,4 +1,4 @@
-# Informe tecnico EP3: optimizacion y auditoria del Pipeline de lenguaje de senas
+# Informe técnico EP3 y EFT de clasificación de letras estáticas ASL
 
 **Integrantes:** Gonzalo Castillo, Jenaro Marin y Jason Aguilera  
 **Asignatura:** TLY1102 - Tecnicas Avanzadas de Machine Learning I  
@@ -60,6 +60,15 @@ Los umbrales finales se interpretan respecto de las lineas base historicas y
 no como garantias de uso real. La evidencia externa es necesaria antes de un
 despliegue.
 
+### 1.5 Variante propia para la EFT
+
+Se conserva la continuidad con las evaluaciones anteriores mediante Sign Language
+MNIST y las 24 clases estaticas A-I y K-Y. La variante adopta una particion
+estratificada propia del CSV original (80 % entrenamiento y 20 % validacion,
+semilla 42) y conserva la prueba oficial. Ambas arquitecturas comparten la
+particion. La fuente requiere respaldo de la validacion docente y la variante
+debe quedar declarada ante el docente.
+
 ## 2. Fuentes de datos, preparacion y EDA
 
 ### 2.1 Fuente y formato
@@ -119,6 +128,7 @@ La auditoria ejecutada sobre los CSV reales verifico:
 | Rango de pixeles en ambas particiones | 0-255 |
 | Filas exactas duplicadas en train/test | 0 / 0 |
 | Hashes de imagen compartidos entre train y test | 0 |
+| Indices de fila compartidos entre entrenamiento y validacion | 0 |
 | Hashes con etiquetas conflictivas | 0 |
 | Clase con menor soporte en train | E, 957 imagenes |
 | Clase con mayor soporte en train | R, 1.294 imagenes |
@@ -130,13 +140,17 @@ los CSV, la composicion por letra cambia entre train y test. La letra E pasa de
 3,49% en train a 6,94% en test, mientras R baja de 4,71% a 2,01%. Esto ayuda a
 explicar por que una validacion interna alta no garantiza el mismo resultado
 en el test oficial y justifica usar F1 macro, metricas por clase y matrices de
-confusion ademas de accuracy.
+confusion ademas de accuracy. E sube 3,46 puntos porcentuales y R baja 2,71.
+La verificacion por hash detecta imagenes exactas. Para estudiar similitud
+visual o fotos distintas de una misma persona se requieren otros controles.
 
 Las evidencias quedan versionadas en `reports/ep3/auditoria_datos.json`,
 `reports/ep3/comparacion_distribuciones.csv`,
 `images/ep3/distribucion_clases.png` e
 `images/ep3/distribucion_train_test.png`. Los hashes SHA-256 de ambos CSV
 permiten verificar que todos trabajan con la misma copia de los datos.
+Las huellas de los indices de entrenamiento y validacion coinciden con el
+manifiesto de las nueve corridas (`reports/ep3/reproducibilidad.json`).
 
 ## 3. Metodologia CRISP-DM
 
@@ -147,7 +161,7 @@ permiten verificar que todos trabajan con la misma copia de los datos.
 | Preparacion | Normalizar, remapear etiquetas y generar entradas MLP y CNN. |
 | Modelamiento | Construir, regularizar y optimizar MLP y CNN. |
 | Evaluacion | Comparar metricas, curvas, errores, sesgos observables y XAI. |
-| Despliegue | Proponer empaquetado reproducible; no desplegar sin validacion externa. |
+| Despliegue | Integrar el candidato final en un prototipo que recibe una imagen, aplica el preprocesamiento y entrega la letra predicha. |
 
 CRISP-DM se utiliza como marco iterativo. Los hallazgos de auditoria pueden
 obligar a volver a preparacion o modelamiento, por ejemplo si una clase tiene
@@ -168,6 +182,7 @@ CSV originales
   -> evaluacion unica en test
   -> auditoria por clase y XAI
   -> comparacion y recomendacion final
+  -> demostracion del prototipo: imagen de entrada y letra predicha
 ```
 
 ### 4.1 Modularidad
@@ -184,9 +199,10 @@ CSV originales
 ### 4.2 Control de fuga de informacion
 
 Las decisiones de hiperparametros se toman con entrenamiento y validacion. El
-test oficial se consulta una sola vez para las configuraciones seleccionadas.
-La seleccion basada repetidamente en test produciria fuga de informacion y
-una estimacion demasiado optimista.
+test oficial se usa despues de congelar los candidatos de esta etapa. Como
+el equipo ya reporto resultados historicos sobre el mismo test, la comparacion
+es interna al proyecto. Un conjunto externo aportaria evidencia nueva sobre
+generalizacion.
 
 ### 4.3 Reproducibilidad
 
