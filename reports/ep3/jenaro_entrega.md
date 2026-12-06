@@ -1,4 +1,4 @@
-# Entrega del bloque de Jenaro para EP3
+# Entrega del bloque de Jenaro para EP3 y EFT
 
 ## Estado
 
@@ -15,6 +15,14 @@ secciones 5 y 6 del informe y las diapositivas 4 a 6 del guion.
 Las nueve corridas completaron 20 epocas. EarlyStopping no provoco parada
 anticipada, pero restauro los mejores pesos. Se verifico la recarga de los
 checkpoints y que sus hashes coinciden con el manifiesto final.
+
+La [auditoría de Gonzalo](auditoria_datos.json) confirma que las huellas del CSV
+de entrenamiento y de los índices ordenados de ambas particiones coinciden con
+el [manifiesto de las corridas](reproducibilidad.json). Se usaron 21.964 imágenes
+para entrenar y 5.491 para validar, con semilla 42 y cero índices compartidos.
+Las evidencias para exponer están en el [guion](../../presentation/guion_ep3.md),
+las [diapositivas 4 a 6](../../presentation/archivos/Jenaro_EP3_Diapositivas_4_a_6.pptx)
+y las [curvas de las nueve corridas](../../images/ep3/).
 
 ## Contrato para Jason
 
@@ -34,6 +42,9 @@ Antes de continuar, comprobar `status: complete` en
 `seleccion_modelos.json` y la coincidencia de hashes y configuraciones. El
 bloque de Jenaro no abre el CSV de test. Esta entrega no incluye una nueva
 evaluacion de test ni selecciona modelos utilizando sus resultados.
+La auditoría de datos de Gonzalo revisó el CSV oficial para control de calidad
+y distribución de clases. La evaluación predictiva de los candidatos queda
+para el bloque de Jason.
 
 Carga de los modelos finales, despues de comprobar el cierre del manifiesto:
 

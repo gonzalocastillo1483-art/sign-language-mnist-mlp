@@ -35,11 +35,12 @@ Commits sugeridos:
 Responsabilidades tecnicas:
 
 - Implementar las variantes optimizadas de MLP y CNN.
-- Comparar Dropout, Early Stopping, Data Augmentation, Batch Normalization y
-  L2 cuando corresponda.
+- Comparar Dropout, aumento de datos, Batch Normalization, L2 y tasa de
+  aprendizaje inicial. Early Stopping es común a las nueve corridas.
 - Modificar un hiperparametro a la vez respecto de una linea base.
-- Ejecutar la busqueda controlada usando F1 macro y `val_loss` de validacion,
-  sin seleccionar configuraciones mirando el test.
+- Elegir una configuración por arquitectura con F1 macro de validación y
+  desempatar por pérdida predictiva de validación, sin sumar la penalización
+  L2. Entregar los dos modelos elegidos para la evaluación oficial.
 - Generar curvas de aprendizaje, tiempos y tablas de configuraciones.
 - Justificar la configuracion candidata de cada arquitectura.
 

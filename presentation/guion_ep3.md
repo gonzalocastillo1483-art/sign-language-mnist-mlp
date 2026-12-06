@@ -1,7 +1,8 @@
 # Guion EP3 y EFT - 10 minutos
 
-El guion contiene una base oral. Debe actualizarse con los resultados reales
-de Jenaro y Jason antes de ensayar la version final.
+Las diapositivas 4 a 6 usan los resultados de las nueve corridas ya publicadas.
+Las diapositivas 7 a 10 se completan con la evaluación final y la demo antes
+del ensayo grupal.
 
 ## Gonzalo Castillo - diapositivas 1 a 3 (00:00-03:15)
 
@@ -76,6 +77,25 @@ segundos y la CNN de 219 a 325. Conservamos también los resultados negativos
 de Dropout y augmentation. Como F1 está saturado, no afirmamos mejor accuracy
 ni generalización externa. Entregamos los checkpoints seleccionados sin abrir
 test; ahora Jason evaluará su rendimiento final y las limitaciones.
+
+**Respaldo para preguntas de Jenaro, fuera del tiempo de exposición.**
+
+- **¿Cómo sabemos que se usó la misma partición?** Coinciden las huellas
+  SHA-256 del CSV de entrenamiento y de las filas elegidas para cada conjunto.
+  Con la semilla 42 quedaron 21.964 imágenes de entrenamiento y 5.491 de
+  validación, sin índices de fila compartidos.
+  [Auditoría de Gonzalo](../reports/ep3/auditoria_datos.json) y
+  [manifiesto de entrenamiento](../reports/ep3/reproducibilidad.json).
+- **¿Por qué Batch Normalization si las bases ya tenían F1 de 1?** En cada
+  arquitectura el F1 empató. Usamos la pérdida predictiva de validación para
+  desempatar. La MLP bajó de 0,00371204 a 0,00010063 y la CNN de 0,00004778 a
+  0,00001456. El F1 empatado solo describe este split de validación. El
+  entrenamiento de ambas variantes tomó más tiempo.
+  [Resultados y tiempos](../reports/ep3/resultados_experimentos.csv).
+- **¿Qué recibe Jason?** Dos candidatos congelados antes de evaluar el test
+  oficial de esta etapa. La elección del modelo para la demo va después de la
+  comparación final. Las rutas, la época de los pesos, las huellas y el orden
+  de las 24 clases están en el [manifiesto de selección](../reports/ep3/seleccion_modelos.json).
 
 ## Jason Aguilera - diapositivas 7 a 10 (06:40-10:00)
 
