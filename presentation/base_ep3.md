@@ -2,8 +2,13 @@
 
 La presentación grupal usa diez minutos para cubrir las dos rúbricas. Las
 láminas 1 a 3 incluyen el bloque de Gonzalo. El bloque de Jenaro tiene tres
-diapositivas listas para integrar en la base. Las cifras de evaluación final
-se agregan después de que Jason evalúe los candidatos congelados.
+diapositivas listas para integrar en la base. El bloque final de Jason está
+en `archivos/Jason_EP3_Diapositivas_7_a_10.pptx`, con evaluación real y demo.
+Los tres bloques están integrados en
+[Presentacion_Grupal_EP3_EFT_Integrada.pptx](archivos/Presentacion_Grupal_EP3_EFT_Integrada.pptx).
+Las láminas 1–3 se reconstruyeron de este contenido, sin acceso al diseño
+de la copia en Spaces; las 4–6 mantienen los datos y las curvas de Jenaro.
+El grupo debe revisar y ensayar el conjunto de diez minutos.
 
 - Presentacion editable en Spaces: `page_dae7ac4904e4819195506bf43487e57d`.
 - [Descargar base en formato PowerPoint](https://chatgpt.com/api/pages/page_dae7ac4904e4819195506bf43487e57d/download/pptx).
@@ -73,45 +78,38 @@ Visual: tabla resumida desde `reports/ep3/resultados_experimentos.csv`.
 Visual: curvas de aprendizaje y resumen de los dos candidatos, con los pesos
 identificados en `reports/ep3/seleccion_modelos.json`.
 
-## Diapositiva 7 - Evaluacion final (Jason, 06:40-07:30)
+## Diapositiva 7 - Evaluación final (Jason, 06:40–07:30)
 
-- Ejecutar test solo despues de congelar las configuraciones.
-- Comparar accuracy, precision, recall y F1 macro.
-- Analizar matriz de confusion y metricas por clase.
-- Separar claramente lineas base historicas y resultados EP3.
+Tabla real MLP-3 frente a CNN-2: accuracy 81,30 % / 98,84 % y F1 macro
+0,7940 / 0,9893. La matriz CNN suma 7.172 imágenes y 7.089 aciertos.
+Se explican filas, columnas y la brecha de validación-test.
 
-Visual pendiente: tabla final y matriz de confusion.
+## Diapositiva 8 - Errores y XAI (Jason, 07:30–08:25)
 
-## Diapositiva 8 - Auditoria, errores y XAI (Jason, 07:30-08:20)
+Las cuatro confusiones principales suman 79 de 83 errores. Grad-CAM CNN
+y LIME MLP se aplican a las mismas seis imágenes. Se muestra #168 y se
+reconoce la fidelidad local limitada de LIME, sin afirmar causalidad.
 
-- Revisar clases debiles y confusiones frecuentes.
-- Usar Grad-CAM para observar regiones influyentes en la CNN.
-- Aplicar una tecnica para MLP si es viable o declarar la asimetria.
-- No presentar un mapa de calor como prueba causal.
+## Diapositiva 9 - Comparación y recomendación (Jason, 08:25–09:10)
 
-Visual pendiente: ejemplos correctos, incorrectos y mapas XAI.
+CNN-2 mejora calidad, clases débiles y brechas; tiene menos parámetros y
+mayor tiempo de entrenamiento. Se delimitan los riesgos y el alcance del
+prototipo, sin afirmar equidad demográfica o generalización externa.
 
-## Diapositiva 9 - MLP versus CNN y modelo final (Jason, 08:20-09:20)
+## Diapositiva 10 - Prototipo y cierre (Jason, 09:10–10:00)
 
-- Comparar desempeno, generalizacion, parametros, tiempo y explicabilidad.
-- Elegir el modelo por el conjunto de criterios, no solo por accuracy.
-- Explicar el costo o limitacion aceptada al hacer la recomendacion.
+Incluye 5 segundos de cambio al navegador, 20 de demo y 25 de cierre.
+Mostrar #0 (G correcta) y #168 (G como H). El sistema permite también
+cargar una imagen, con vista preprocesada y tres scores. Volver al cierre:
+letras estáticas ASL, sin J/Z ni movimiento; siguiente paso, validación externa.
 
-Visual: tabla de decision con el modelo recomendado destacado.
+## Archivos de Jason y reglas de cierre
 
-## Diapositiva 10 - Evaluacion critica y cierre (Jason, 09:20-10:00)
-
-- Fortalezas: Pipeline modular, trazable y comparable.
-- Limitaciones: dataset controlado, letras estaticas, sin J/Z ni atributos
-  demograficos suficientes.
-- Mejora futura: validacion externa, mas diversidad y monitoreo.
-- Cierre: modelo recomendado y razon tecnica en una frase.
-
-Visual: recomendacion, principal limitacion y siguiente paso.
-
-## Reglas de cierre
-
-- Ensayar con cronometro; los cambios de expositor consumen cinco segundos.
-- Sustituir todo texto marcado como pendiente por evidencia real.
-- Verificar que PPT, informe, notebook y README muestren las mismas cifras.
-- Los tres integrantes deben poder explicar el Pipeline completo.
+- [Cuatro diapositivas editables](archivos/Jason_EP3_Diapositivas_7_a_10.pptx).
+- [Guion con demo y preguntas](GUION_JASON_EP3.md).
+- [Cobertura de las dos pautas](../reports/ep3/cobertura_rubricas.md).
+- La presentación original de Spaces sigue siendo una base; este cierre no
+  afirma que esa copia se haya actualizado automáticamente.
+- Revisar la integración de láminas 1–3 de Gonzalo, 4–6 de Jenaro y 7–10 de Jason.
+- Verificar las cifras y ensayar los diez minutos, incluidas transiciones.
+- Todos deben poder explicar el flujo completo y responder preguntas cruzadas.

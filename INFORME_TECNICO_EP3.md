@@ -6,9 +6,9 @@
 **Dataset:** Sign Language MNIST  
 **Rama de trabajo:** `ep3-optimizacion`
 
-> **Estado del documento:** bloques de datos y experimentacion completados.
-> La evaluacion final de los dos candidatos congelados, la auditoria de
-> errores y el cierre grupal quedan pendientes.
+> **Estado del documento:** incluye los bloques de datos y experimentación,
+> evaluación de los dos candidatos congelados, auditoría, XAI y prototipo.
+> La presentación integrada tiene diez diapositivas; faltan la revisión grupal y el ensayo oral.
 
 ## 1. Problema de negocio, objetivos y KPIs
 
@@ -66,8 +66,8 @@ Se conserva la continuidad con las evaluaciones anteriores mediante Sign Languag
 MNIST y las 24 clases estaticas A-I y K-Y. La variante adopta una particion
 estratificada propia del CSV original (80 % entrenamiento y 20 % validacion,
 semilla 42) y conserva la prueba oficial. Ambas arquitecturas comparten la
-particion. La fuente requiere respaldo de la validacion docente y la variante
-debe quedar declarada ante el docente.
+particion. El grupo conserva este dataset y documenta explícitamente esta variante
+para su continuidad entre EP3 y EFT.
 
 ## 2. Fuentes de datos, preparacion y EDA
 
@@ -428,117 +428,238 @@ metricas nuevas de test. El [handoff de Jenaro](reports/ep3/jenaro_entrega.md)
 detalla la carga, el orden de clases y las precauciones para interpretar los
 artefactos.
 
-## 7. Evaluacion y auditoria del modelo
+## 7. Evaluación y auditoría del modelo
 
-### 7.1 Resultados historicos verificados
+### 7.1 Protocolo de evaluación final
 
-| Metrica | MLP C_grande EP1 | CNN EP2 |
+Jason evaluó los archivos MLP-3 y CNN-2 seleccionados por validación. Antes
+de inferir se comprobaron los SHA-256 de ambos modelos, los CSV, el orden
+de las 24 clases y los índices de la partición original. Se cargaron con
+`compile=False` y se usó `training=False`, sin entrenar ni ajustar pesos,
+hiperparámetros o umbrales con test. La recarga reprodujo F1 macro 1,0 en
+las 5.491 imágenes de validación para ambos candidatos.
+
+El manifiesto `seleccion_modelos.json` conserva el estado **previo a test**;
+su campo `test_opened: false` no describe la situación posterior del proyecto.
+La evaluación posterior está en `evaluacion_final.json`. Las predicciones
+completas se guardan en `predicciones_finales.npz`; ejecuciones posteriores
+verifican su huella y reutilizan esa evidencia. Cada fila mantiene el índice
+original del CSV, desde cero. Los índices de salida 9 a 23 corresponden a
+K a Y y no se convierten directamente mediante el alfabeto sin remapeo.
+
+El test oficial ya tuvo uso en EP1 y EP2. Esta evaluación compara dos
+candidatos congelados dentro del proyecto; no constituye una validación
+externa independiente ni justifica modificar los modelos según sus errores.
+
+### 7.2 Resultados reales de EP3
+
+| Métrica | MLP-3, BN | CNN-2, BN |
 | --- | ---: | ---: |
-| Parametros | 569.240 | 243.352 |
-| Accuracy de test | 79,71% | 98,03% |
-| Precision macro | 0,7783 | 0,9804 |
-| Recall macro | 0,7859 | 0,9773 |
-| F1 macro | 0,7760 | 0,9786 |
-| Brecha validacion-test | 20,29 pp | 1,97 pp |
+| Imágenes oficiales | 7.172 | 7.172 |
+| Aciertos | 5.831 | 7.089 |
+| Errores | 1.341 | 83 |
+| Accuracy | 81,30 % | 98,84 % |
+| Precisión macro | 0,804419 | 0,990062 |
+| Recall macro | 0,800826 | 0,989011 |
+| F1 macro | 0,793959 | 0,989336 |
+| F1 macro de validación | 1,000000 | 1,000000 |
+| Brecha accuracy validación-test | 18,70 pp | 1,16 pp |
+| Brecha F1 validación-test | 20,60 pp | 1,07 pp |
+| ROC-AUC macro OVR | 0,986013 | 0,999982 |
+| Crossentropy de test | 0,690551 | 0,023880 |
 
-La CNN historica mejora accuracy en 18,32 puntos porcentuales y F1 macro en
-0,2025. Tambien utiliza 57,25% menos parametros. Los tiempos historicos fueron
-medidos en entornos distintos, por lo que no demuestran por si solos una
-ventaja de velocidad.
+La precisión de una clase mide cuántas predicciones de esa letra eran
+correctas; recall mide cuántas imágenes reales de esa letra recupera la red.
+F1 se calcula por clase y se promedian sus 24 resultados, dando el mismo
+peso a todas las letras. No se obtiene a partir de la media armónica de
+precisión macro y recall macro. Accuracy informa aciertos globales y no
+sustituye la inspección de clases débiles.
 
-### 7.2 Metricas requeridas para EP3
+ROC-AUC se calcula one-vs-rest sobre las probabilidades softmax y se
+promedia entre las 24 clases. Evalúa ordenamiento de scores; su valor alto
+no contradice los errores del argmax ni demuestra calibración. En particular,
+MLP tiene AUC 0,9860 y F1 0,7940: el AUC por sí solo ocultaría sus dificultades.
 
-- Accuracy, precision macro, recall macro y F1 macro.
-- Matriz de confusion.
-- Precision, recall, F1 y soporte por clase.
-- Curvas de entrenamiento y validacion.
-- Brecha entre validacion y test.
-- Tiempo y numero de parametros.
-- ROC-AUC multiclase solo si se calcula correctamente con probabilidades y
-  esquema one-vs-rest; no es la metrica principal.
+Fuentes numéricas: [tabla final](reports/ep3/metricas_test_final.csv),
+[predicciones](reports/ep3/predicciones_finales.npz),
+[manifiesto de evaluación](reports/ep3/evaluacion_final.json).
+Los valores históricos de MLP EP1 y CNN EP2 se conservan separados en
+las secciones anteriores y no reemplazan estos resultados EP3.
 
-### 7.3 Errores historicos
+### 7.3 Matrices, clases débiles y errores
 
-En la corrida CNN de EP2, las clases con menor F1 fueron T, R y X. Las
-confusiones mas frecuentes fueron T como X, R como V y X como T. Esta evidencia
-orienta la auditoria, pero EP3 debe recalcularla para el modelo final.
+Las filas indican la clase real y las columnas la predicha. La diagonal
+contiene aciertos; fuera de ella aparecen confusiones en una dirección
+específica. Cada matriz suma 7.172 imágenes. Sus diagonales suman 5.831
+en MLP y 7.089 en CNN, de modo que concuerdan con la tabla global.
 
-> **Pendiente EP3 - Jason:** completar resultados de los modelos seleccionados,
-> matriz, errores por clase y ejemplos representativos desde la corrida EP3.
+![Matriz MLP](images/ep3/matriz_MLP.png)
 
-### 7.4 Sesgos observables y no observables
+![Matriz CNN](images/ep3/matriz_CNN.png)
 
-La auditoria puede medir diferencias por clase, soporte, error y confianza. No
-puede medir equidad por edad, genero, tono de piel u otros grupos porque el
-dataset no incorpora metadatos demograficos suficientes.
+| Modelo | Clase débil | F1 | Soporte real | Aciertos / errores de esa clase |
+| --- | --- | ---: | ---: | ---: |
+| MLP | R | 0,325459 | 144 | 62 / 82 |
+| MLP | U | 0,531646 | 266 | 147 / 119 |
+| MLP | W | 0,633188 | 206 | 145 / 61 |
+| CNN | G | 0,942363 | 348 | 327 / 21 |
+| CNN | H | 0,954233 | 436 | 417 / 19 |
+| CNN | T | 0,955789 | 248 | 227 / 21 |
 
-Riesgos relevantes:
+En CNN las confusiones principales son G como H (21), T como X (21),
+H como G (19) y N como M (18): suman 79 de sus 83 errores (95,18 %).
+Las otras cuatro son U como D (2), E como S (1) y U como R (1).
+La clase X obtiene recall 1,0 pero precisión 0,9271 por imágenes de otras
+letras predichas como X. Esto muestra por qué recall perfecto no significa
+una clase sin errores de predicción.
 
-- exclusiones J y Z por requerir movimiento;
-- imagenes pequenas y en escala de grises;
-- posible dependencia de condiciones de captura del dataset;
-- rendimiento desigual entre letras visualmente similares;
-- falta de validacion con personas, camaras, fondos e iluminaciones externas;
-- riesgo de presentar ASL como si representara todas las lenguas de senas.
+En MLP destacan V como W (75), M como S (63), T como X (62),
+U como R (57), N como A (53) y H como G (51). La similitud visual es
+una hipótesis compatible con algunos casos, sin demostrar una causa única.
 
-Medidas propuestas:
+La tabla completa incluye precisión, recall, F1, soporte y errores para
+las 48 combinaciones de modelo y clase. Los seis casos XAI presentan
+aciertos y errores reales, manteniendo el mismo índice para ambas redes.
 
-- reportar metricas por clase, no solo accuracy;
-- recolectar un set externo con consentimiento y diversidad documentada;
-- evaluar condiciones de iluminacion, fondo y dispositivo;
-- monitorear clases debiles y abstenerse cuando la confianza sea baja;
-- mantener supervision humana en aplicaciones sensibles;
-- comunicar claramente el alcance y las limitaciones.
+![F1 por clase](images/ep3/f1_por_clase.png)
 
-## 8. Explicabilidad
+### 7.4 Scores, sesgos y medidas concretas
 
-La CNN utiliza Grad-CAM para identificar regiones relacionadas con el puntaje
-de una clase. Se debe revisar si el mapa destaca la mano y sus contornos o si
-depende de regiones de fondo. Grad-CAM es una aproximacion visual; no prueba
-causalidad ni representa una medida de confianza.
+Ocho de los 83 errores CNN y 245 de los 1.341 errores MLP tienen score
+softmax de al menos 0,9. Es un conteo descriptivo; no se escogió ese umbral
+como política de abstención con test. El ECE descriptivo de diez intervalos
+es 0,004051 en CNN y 0,075408 en MLP.
+Depende de los intervalos y de la muestra; no valida confianza fuera del dataset.
 
-Para comparar interpretabilidad con la MLP puede incorporarse SHAP, LIME o una
-tecnica de atribucion equivalente sobre los 784 pixeles. Si no se implementa,
-el informe debe reconocer esa asimetria y no afirmar que ambas arquitecturas
-fueron auditadas con el mismo nivel de explicabilidad.
+La auditoría mide diferencias por letra y cambios de soporte, pero no
+equidad por edad, género o tono de piel: faltan esos metadatos. No se
+equipara desempeño por clase con equidad demográfica ni ASL con todas
+las lenguas de señas. J y Z quedan excluidas por necesitar movimiento.
 
-> **Pendiente EP3 - Jason:** generar XAI para aciertos, errores y clases
-> debiles del modelo final, e interpretar al menos un caso en que el mapa sea
-> coherente y uno que revele una posible limitacion.
+| Hallazgo o riesgo | Medida propuesta | Evidencia futura que permitiría revisarlo |
+| --- | --- | --- |
+| Errores G/H, T/X y N/M | Recolectar ejemplos diversos de esas parejas y revisar etiquetas y condiciones | F1 por clase y matrices en un conjunto externo reservado |
+| Cambio de proporciones train-test | Reportar soporte y F1 macro, monitorear cambios de distribución | Conteos y error por letra en datos nuevos |
+| Errores con score alto | Calibrar y fijar abstención con validación separada | Curvas de calibración y error-cobertura, sin ajustar con este test |
+| Sin atributos demográficos | Datos consentidos y diversidad documentada, con separación por persona | Métricas por grupos con soporte suficiente |
+| Imágenes externas sin validar | Delimitar el prototipo y mantener supervisión humana | Pruebas por cámara, fondo, iluminación y usuario |
 
-## 9. Comparacion MLP-CNN y seleccion del modelo final
+## 8. Explicabilidad y auditoría cualitativa
 
-### 9.1 Criterios de seleccion
+### 8.1 Métodos y selección de casos
 
-La recomendacion final integra:
+Se aplicó Grad-CAM a CNN y LIME a MLP sobre las mismas seis imágenes:
+índices 0, 168, 9, 58, 33 y 207. El criterio fue el primer acierto y primer
+error de las tres clases de menor F1 CNN (G, H y T). La muestra se elige
+para inspección cualitativa; no estima la calidad XAI de todo el test.
 
-1. F1 macro y accuracy de test.
-2. F1 de las clases mas debiles.
-3. Brecha de generalizacion.
-4. Estabilidad de curvas.
-5. Parametros y costo de entrenamiento.
-6. Evidencia XAI y resultados de auditoria.
-7. Alcance etico y riesgo de uso fuera del dataset.
+Grad-CAM utiliza el logit de la clase objetivo y `relu_conv_3`, posterior a
+Batch Normalization y ReLU. El mapa nativo es 7x7 y se amplía a 28x28;
+se generan mapas tanto para la clase predicha como para la real. Toda la
+red se recorre con `training=False`. El brillo es relativo a cada mapa.
 
-### 9.2 Recomendacion preliminar
+LIME 0.2.0.1 explica el score softmax de la clase predicha MLP mediante
+49 bloques fijos de 4x4, 1.600 perturbaciones, semilla 42, kernel 0,25
+y ocultamiento negro. Se reportan R² ponderado y predicción del sustituto,
+en lugar de presentar solo una imagen coloreada. Las atribuciones y
+mapas se guardan en `mapas_xai.npz` y `protocolo_xai.json`.
 
-Con la evidencia historica, la CNN es la candidata preliminar porque supera a
-la MLP en metricas de test, reduce la brecha de generalizacion y utiliza menos
-parametros. Esta conclusion debe confirmarse con los experimentos EP3 bajo un
-protocolo comun.
+![Auditoría XAI de los mismos seis ejemplos](images/ep3/auditoria_xai.png)
 
-| Criterio | MLP optimizada EP3 | CNN final EP3 |
+### 8.2 Interpretación de aciertos y errores
+
+- **Test #0, G correcta en ambas redes:** Grad-CAM destaca regiones próximas
+  a los dedos y al contorno de la mano. Es coherente visualmente con la
+  tarea, sin probar qué rasgo causó el acierto.
+- **Test #168, G predicha H por CNN:** el mapa de H incluye zonas de dedos,
+  muñeca y periferia. El mapa para la clase real G cambia la distribución
+  del resaltado. MLP acierta G en este caso: mejor resultado global CNN
+  no implica que domine todos los ejemplos.
+- **Test #58, H predicha G por ambas:** la activación CNN cubre la región
+  inferior de la mano. El MLP se equivoca con score 0,9915, un ejemplo
+  concreto del límite de interpretar softmax como certeza.
+- **Test #207, T predicha X por ambas:** se resaltan zonas de la mano, pero
+  eso no basta para distinguir correctamente esas dos letras. Un mapa
+  aparentemente coherente puede acompañar una decisión incorrecta.
+
+### 8.3 Fidelidad limitada de LIME y límites de comparación
+
+El R² local de LIME va de 0,1733 a 0,4103. En #0, por ejemplo, el score
+MLP de G es 0,9996 y el sustituto local predice 0,2554. La aproximación
+es limitada y no respalda una explicación precisa del comportamiento MLP
+en esos puntos. Ocultar bloques con negro genera perturbaciones que pueden
+alejarse de las imágenes originales; la segmentación también condiciona el mapa.
+Se conserva esta evidencia negativa sin modificar parámetros XAI para que
+los resultados de test parezcan más favorables.
+
+Ambas arquitecturas tienen una técnica implementada, pero las técnicas
+explican magnitudes distintas: logit CNN y probabilidad MLP. No se comparan
+numéricamente sus colores ni se declara una arquitectura intrínsecamente
+más interpretable por el aspecto del mapa. Grad-CAM tampoco mide causalidad,
+calibración o equidad. Contrastar XAI con oclusión u otra segmentación sobre
+validación es una mejora futura.
+
+## 9. Comparación y modelo recomendado
+
+### 9.1 Decisión con varios criterios
+
+| Criterio | MLP-3 optimizada | CNN-2 final |
 | --- | ---: | ---: |
-| Accuracy test | Pendiente | Pendiente |
-| F1 macro test | Pendiente | Pendiente |
-| Peor F1 por clase | Pendiente | Pendiente |
-| Brecha validacion-test | Pendiente | Pendiente |
-| Parametros | Pendiente | Pendiente |
-| Tiempo controlado | Pendiente | Pendiente |
-| XAI | Pendiente | Pendiente |
+| Accuracy de test | 81,30 % | 98,84 % |
+| F1 macro de test | 0,793959 | 0,989336 |
+| Peor F1 por clase | 0,325459 (R) | 0,942363 (G) |
+| Brecha accuracy val-test | 18,70 pp | 1,16 pp |
+| Parámetros totales | 572.824 | 244.248 |
+| Parámetros entrenables | 571.032 | 243.800 |
+| Tiempo fit, entorno común de Jenaro | 45,18 s | 325,07 s |
+| XAI | LIME, fidelidad local limitada | Grad-CAM, lectura espacial aproximada |
 
-> **Pendiente EP3 - Jason:** completar la tabla y reemplazar la recomendacion
-> preliminar por la seleccion definitiva, sin basarse unicamente en accuracy.
+Se recomienda **CNN-2** para la demo y el alcance del proyecto. Frente a
+MLP-3 mejora accuracy en 17,54 puntos
+porcentuales y F1 macro en 0,195377; reduce
+la brecha de generalización y mejora sustancialmente la clase más débil.
+Utiliza 57,36 % menos parámetros
+totales. Se acepta mayor tiempo de entrenamiento: aproximadamente
+7,20 veces el de MLP.
+Estos tiempos comparan entrenamientos en el mismo entorno de Jenaro;
+los tiempos históricos EP1/EP2 y la inferencia actual se mantienen separados.
+
+Los mapas ayudan a revisar casos y límites, sin decidir por sí solos qué
+modelo es mejor. La recomendación integra calidad, clases débiles, brechas,
+costo y auditoría. Las curvas y sus semánticas permanecen en la sección 6.
+Se comparan configuraciones completas: no se atribuye toda la diferencia
+exclusivamente a las convoluciones ni se afirma superioridad universal.
+
+### 9.2 Prototipo funcional para el examen transversal
+
+`DemoPredictor` carga una vez el checkpoint recomendado, verifica su
+huella y acepta un archivo PNG/JPG o una imagen indexada del test. Orienta
+según EXIF, convierte a gris, ajusta a 28x28 y divide por 255 una sola vez.
+Entrega la letra predicha, los tres scores mayores y la vista procesada.
+No detecta ni recorta automáticamente una mano. Una imagen externa se
+puede procesar, pero su rendimiento no ha sido validado.
+
+La etiqueta real de los ejemplos oficiales se añade **después de inferir**
+solo para mostrar acierto/error. No se entrega como característica al modelo.
+La demostración usa #0 (G correcta) y #168 (G como H), elegidos para
+mostrar funcionamiento y límites, no para sustituir la evaluación completa.
+
+```powershell
+python scripts/demo_ep3.py
+```
+
+Abrir `http://127.0.0.1:8765`. El notebook incluye la misma inferencia y
+permite indicar una ruta de imagen, también en Colab. Para predicción por consola:
+
+```powershell
+python scripts/demo_ep3.py --test-index 168
+python scripts/demo_ep3.py --image mi_mano.png
+```
+
+El prototipo cubre una aplicación educativa controlada. No reconoce palabras,
+movimiento, J/Z o todas las lenguas de señas. Antes de un uso real se requiere
+validación externa, consentimiento, monitoreo y una política de abstención
+definida con datos separados.
 
 ## 10. Evaluacion critica, etica y conclusiones
 
@@ -569,13 +690,16 @@ protocolo comun.
 - monitorear errores por clase y cambios de distribucion;
 - documentar un protocolo de versionado del modelo y datos.
 
-### 10.4 Conclusion base
+### 10.4 Conclusión final
 
-EP3 transforma las entregas anteriores en un Pipeline auditable: reutiliza el
-problema, controla la optimizacion, separa seleccion de evaluacion e integra
-metricas, errores, XAI y riesgos. La evidencia historica favorece a la CNN,
-pero la seleccion final se cerrara solo despues de completar los experimentos
-nuevos y verificar que la mejora se mantiene bajo condiciones comparables.
+La CNN-2 obtiene 98,84 % de accuracy, F1 macro 0,989336 y 83 errores en
+el test oficial. Se recomienda frente a la MLP-3 por calidad global, clases
+débiles y menor brecha con validación, aceptando mayor tiempo de entrenamiento.
+La auditoría identifica confusiones concretas y límites de los scores y de
+las explicaciones. El prototipo permite comprobar aciertos y errores desde
+una imagen de entrada. El resultado queda limitado al dataset y al protocolo;
+la siguiente etapa debe incorporar personas e imágenes externas reservadas,
+validación por condiciones de captura y monitoreo del desempeño.
 
 ## 11. Reproducibilidad y aportes
 
@@ -604,9 +728,14 @@ notebooks/04_sign_language_mnist_ep3_pipeline.ipynb
 Los tres integrantes deben revisar el notebook completo, las cifras del
 informe y la presentacion, y estar preparados para preguntas cruzadas.
 
-Los bloques de Gonzalo y Jenaro estan versionados. Jason debe usar las
-configuraciones congeladas en `reports/ep3/seleccion_modelos.json` y considerar
-los cambios de distribucion por clase al interpretar las metricas finales.
+Los bloques de Gonzalo y Jenaro se conservan. Jason evaluó las configuraciones
+congeladas y añadió métricas, predicciones, matrices, XAI, demo y recomendación.
+El registro `reports/ep3/trazabilidad_entrega.json` identifica los archivos
+modificados y la rama base. `scripts/evaluar_ep3.py` verifica y reutiliza
+las predicciones; `scripts/auditar_xai_ep3.py` permite regenerar las explicaciones.
+El notebook entregado se ejecutó completo en el entorno local registrado.
+Incluye preparación para Colab desde la rama pública, sin afirmar una ejecución
+remota que todavía debe comprobar el grupo si utilizará esa plataforma.
 
 ## Referencias internas
 

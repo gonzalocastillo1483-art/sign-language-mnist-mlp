@@ -49,7 +49,7 @@ notebook["cells"] = [
 
 Este notebook reutiliza EP1 y EP2. Incluye trazabilidad, datos, EDA,
 referencias historicas y los experimentos de optimizacion de la EP3.
-La evaluacion final de los candidatos queda a cargo de Jason.
+El cierre incorpora evaluacion final, auditoria, XAI y demo de Jason.
 """
     ),
     markdown(
@@ -394,6 +394,201 @@ validacion externa con consentimiento, diversidad y supervision humana.
 """
     ),
 ]
+
+
+# Jason: preserve previous cells and replace the former final placeholders.
+notebook["cells"] = notebook["cells"][:15]
+notebook["cells"].insert(0, markdown("""
+## Ejecución local y en Google Colab
+
+Local: instalar `requirements-ep3.txt` desde la raíz y ejecutar todas las celdas.
+En Colab: ejecutar la primera celda para descargar la rama pública del proyecto
+e instalar los requisitos antes de importar las bibliotecas.
+Los modelos, datos y predicciones oficiales vienen incluidos. La evaluación
+verifica las huellas y reutiliza las predicciones, sin reentrenar.
+
+Para una nueva etapa de investigación, usar una copia separada del proyecto.
+No reajustar estos candidatos a partir de sus errores de test.
+"""))
+notebook["cells"].insert(1, code("""
+import sys
+from pathlib import Path
+try:
+    import google.colab
+    IN_COLAB = True
+except ImportError:
+    IN_COLAB = False
+
+if IN_COLAB:
+    import subprocess, os
+    # El repositorio público incluye código, pesos y datos de esta entrega.
+    # Se descarga en una carpeta nueva; no se modifican archivos en Drive.
+    project = Path('/content/sign-language-mnist-ep3')
+    if not (project / 'scripts/evaluar_ep3.py').is_file():
+        if project.exists():
+            raise FileExistsError('La carpeta existe con otra versión. Usa un entorno nuevo para conservarla.')
+        subprocess.run([
+            'git', 'clone', '--depth', '1', '--branch', 'ep3-optimizacion',
+            'https://github.com/gonzalocastillo1483-art/sign-language-mnist-mlp.git',
+            str(project),
+        ], check=True)
+    os.chdir(project)
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '-r',
+                    str(project / 'requirements-ep3.txt')], check=True)
+    print('Proyecto preparado en', Path.cwd())
+else:
+    print('Ejecución local. Se conserva el entorno instalado.')
+"""))
+notebook["cells"].extend([
+    markdown("""
+## 5. Evaluación final y auditoría - Jason
+
+MLP-3 y CNN-2 se seleccionaron usando validación. Comprobamos las huellas
+de los modelos y CSV antes de evaluar. El manifiesto de selección se conserva
+como registro histórico anterior a test; `evaluacion_final.json` registra
+la evaluación posterior. El test ya tuvo uso histórico en EP1/EP2 y no
+constituye una muestra externa nueva.
+"""),
+    code("""
+sys.path.insert(0, str(ROOT / 'src'))
+from sign_mlp.final_evaluation import evaluate_frozen
+evaluation = evaluate_frozen(ROOT)
+final_metrics = pd.read_csv(REPORT_DIR / 'metricas_test_final.csv')
+display(final_metrics[['model','id','accuracy','precision_macro','recall_macro','f1_macro',
+                       'gap_accuracy_pp','parameters','fit_seconds_original','errors']])
+"""),
+    code("""
+per_class = pd.read_csv(REPORT_DIR / 'metricas_por_clase.csv')
+confusions = pd.read_csv(REPORT_DIR / 'confusiones_frecuentes.csv')
+for family in ['MLP', 'CNN']:
+    print(family, '- clases con menor F1')
+    display(per_class[per_class.model == family].sort_values('f1').head(5))
+    display(confusions[confusions.model == family].head(6))
+    display(Image(filename=str(IMAGE_DIR / f'matriz_{family}.png'), width=850))
+display(Image(filename=str(IMAGE_DIR / 'f1_por_clase.png'), width=900))
+"""),
+    markdown("""
+### Lectura de los resultados
+
+CNN: 7.089 aciertos y 83 errores, accuracy 98,84 % y F1 macro 0,989336.
+MLP: 5.831 aciertos y 1.341 errores, accuracy 81,30 % y F1 macro 0,793959.
+La brecha de accuracy validación-test es 1,16 pp en CNN y 18,70 pp en MLP.
+La matriz usa filas reales y columnas predichas. G como H (21), T como X
+(21), H como G (19) y N como M (18) explican 79 de los 83 errores CNN.
+La validación perfecta de ambas redes no garantiza test perfecto.
+
+ROC-AUC macro OVR se calcula con probabilidades y las 24 clases, sin convertir
+predicciones duras en scores. Es complementario a F1 y la auditoría por clase.
+Ocho errores CNN y 245 errores MLP tienen score softmax de al menos 0,9.
+Ese umbral es descriptivo: no se ajustó como política de abstención usando test.
+"""),
+    markdown("""
+## 6. Explicabilidad de ambas redes
+
+Grad-CAM explica logits CNN en `relu_conv_3` (7x7) en modo inferencia.
+LIME explica el score de la clase predicha MLP con 49 bloques de 4x4 píxeles,
+1.600 perturbaciones, ocultamiento negro, kernel 0,25 y semilla 42.
+Se usan las mismas seis imágenes: primer acierto y primer error de las tres
+clases CNN con menor F1 (G, H y T). La selección sirve para inspección
+cualitativa y no estima la fidelidad XAI de toda la población.
+"""),
+    code("""
+REGENERAR_XAI = False
+if REGENERAR_XAI:
+    subprocess.run([sys.executable, str(ROOT / 'scripts/auditar_xai_ep3.py'),
+                    '--project-root', str(ROOT)], check=True, cwd=ROOT)
+cases_xai = pd.read_csv(REPORT_DIR / 'casos_xai.csv')
+display(cases_xai[['test_index','real','cnn_predicted','mlp_predicted','lime_surrogate_r2',
+                  'lime_local_prediction','lime_network_prediction']])
+display(Image(filename=str(IMAGE_DIR / 'auditoria_xai.png'), width=950))
+"""),
+    markdown("""
+### Interpretación y límites XAI
+
+En test #0 (G correcta), Grad-CAM destaca regiones próximas a los dedos y
+al contorno de la mano. En #168 (G predicha H), el mapa incluye dedos,
+muñeca y regiones periféricas. Cambiar la clase objetivo cambia el mapa:
+una región resaltada no garantiza que la decisión sea correcta.
+
+LIME obtiene R² local entre 0,173 y 0,410 y sus predicciones locales difieren
+de los scores de la red. Esa fidelidad limitada impide presentar sus colores
+como una explicación precisa del MLP. El ocultamiento negro puede crear
+imágenes alejadas del dominio. Mejorar o contrastar la explicación con
+validación es un trabajo futuro; no se ocultó este resultado negativo.
+
+Ningún mapa demuestra causalidad, calibración de confianza o equidad.
+La escala de Grad-CAM es relativa por imagen; no comparar su brillo entre casos.
+"""),
+    markdown("""
+## 7. Comparación, sesgos y modelo recomendado
+
+La recomendación es CNN-2: mayor F1 macro, menor brecha y mejor peor F1
+por clase (G: 0,9424, frente a R: 0,3255 en MLP). Usa 244.248 parámetros
+totales frente a 572.824. El costo aceptado es mayor tiempo de entrenamiento:
+325,07 frente a 45,18 segundos, medidos por Jenaro en el mismo entorno.
+La inferencia de esta evaluación se mide aparte y no equivale a latencia
+de producción. Menos parámetros no garantiza menor tiempo de entrenamiento.
+
+La auditoría observa diferencias por letra y cambios de soporte train-test.
+No hay atributos demográficos para estimar equidad por personas. Se requiere
+una muestra externa con consentimiento, diversidad y separación por persona,
+revisar G/H, T/X y N/M y definir la abstención usando validación independiente.
+El prototipo reconoce letras estáticas ASL; no traduce lengua de señas.
+"""),
+    code("""
+recommendation = json.loads((REPORT_DIR / 'modelo_recomendado.json').read_text(encoding='utf-8'))
+display(pd.Series(recommendation['evidence'], name='CNN recomendada').to_frame())
+"""),
+    markdown("""
+## 8. Prototipo funcional
+
+El mismo predictor acepta una imagen de archivo o un ejemplo del test.
+La etiqueta real se muestra solo como referencia, sin entrar al modelo.
+El ejemplo #0 muestra un acierto y #168 un error. Son ejemplos elegidos
+para demostrar funcionamiento y límites; la evaluación completa usa 7.172 imágenes.
+
+Para probar un PNG/JPG, reemplazar `IMAGE_PATH` por su ruta. El sistema
+orienta la imagen según EXIF, convierte a gris, redimensiona a 28x28 y divide
+por 255. No detecta ni recorta manos automáticamente.
+"""),
+    code("""
+from sign_mlp.demo import DemoPredictor
+from IPython.display import HTML
+demo = DemoPredictor(ROOT)
+IMAGE_PATH = None  # Ejemplo en Colab: '/content/mi_mano.png'
+if IMAGE_PATH:
+    result = demo.predict_file(IMAGE_PATH)
+    display(HTML('<img width="180" style="image-rendering:pixelated" src="'+result['processed_image']+'">'))
+    display(pd.DataFrame(result['top3']))
+    print('Predicción:', result['predicted'], '| score no calibrado')
+else:
+    for index in [0, 168]:
+        result = demo.predict_test(index)
+        display(HTML('<img width="150" style="image-rendering:pixelated" src="'+result['processed_image']+'">'))
+        print('Test', index, '| real:', result['actual'], '| predicha:', result['predicted'],
+              '|', 'acierto' if result['correct'] else 'error')
+        display(pd.DataFrame(result['top3']))
+"""),
+    markdown("""
+## 9. Conclusiones y trazabilidad
+
+El flujo integra carga, EDA, preparación, modelamiento, entrenamiento,
+regularización, optimización, evaluación y auditoría. La CNN-2 supera a
+MLP-3 en este test y protocolo; la conclusión no implica superioridad universal.
+Las nueve corridas, incluidas las negativas, permanecen documentadas.
+El registro `evaluacion_final.json` conserva versiones, pesos, CSV y huellas
+de las predicciones; `protocolo_xai.json` identifica cómo se generaron los mapas.
+El modelo puede ser confiado y equivocarse. Antes de uso externo se necesita
+otra evaluación con imágenes y personas nuevas y una política de monitoreo.
+
+En una sesión Colab se verifica la lectura e inferencia al ejecutar este
+notebook. La evidencia entregada de ejecución corresponde al entorno local
+registrado; no se presenta como una corrida en Colab.
+
+Pendientes humanos: ensayo oral grupal, revisión final de la
+presentación integrada y respaldo de la variante declarada ante el docente.
+"""),
+])
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")

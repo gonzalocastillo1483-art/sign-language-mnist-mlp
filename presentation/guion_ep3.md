@@ -1,8 +1,8 @@
 # Guion EP3 y EFT - 10 minutos
 
 Las diapositivas 4 a 6 usan los resultados de las nueve corridas ya publicadas.
-Las diapositivas 7 a 10 se completan con la evaluación final y la demo antes
-del ensayo grupal.
+Las diapositivas 7 a 10 usan la evaluación final y reservan tiempo para la demo.
+Las diez láminas están integradas. La revisión y el ensayo cronometrado son grupales.
 
 ## Gonzalo Castillo - diapositivas 1 a 3 (00:00-03:15)
 
@@ -97,29 +97,53 @@ test; ahora Jason evaluará su rendimiento final y las limitaciones.
   comparación final. Las rutas, la época de los pesos, las huellas y el orden
   de las 24 clases están en el [manifiesto de selección](../reports/ep3/seleccion_modelos.json).
 
-## Jason Aguilera - diapositivas 7 a 10 (06:40-10:00)
+## Diapositiva 7: evaluación (06:40–07:30, 50 s)
 
-### Diapositiva 7 - 50 segundos
+Evaluamos los dos modelos que Jenaro eligió con validación, sin volver a
+entrenarlos. Comprobamos que fueran los mismos archivos y usamos las
+7.172 imágenes del test oficial. La CNN logró 98,84 por ciento de aciertos
+y F1 macro 0,9893. La MLP obtuvo 81,30 por ciento y 0,7940.
+F1 macro da el mismo peso a cada letra. La CNN acertó 7.089 imágenes y
+cometió 83 errores. En la matriz, las filas son las letras reales y las
+columnas las predichas. Aunque ambas redes tenían validación perfecta,
+la brecha con test fue 1,16 puntos en CNN y 18,70 en MLP.
 
-[Presentar las metricas reales de test de las configuraciones congeladas:
-accuracy, precision, recall, F1 macro y brecha de generalizacion. Explicar por
-que F1 macro ayuda a dar el mismo peso a cada clase.]
+## Diapositiva 8: errores y explicabilidad (07:30–08:25, 55 s)
 
-### Diapositiva 8 - 50 segundos
+Los errores CNN se concentran en G con H, T con X y N con M: las cuatro
+confusiones principales suman 79 de los 83 errores. Explicamos las mismas
+seis imágenes con Grad-CAM en CNN y LIME en MLP. En la G correcta,
+Grad-CAM resalta zonas cercanas a dedos y contornos. En la G que la CNN
+confunde con H también aparecen regiones periféricas. El mapa ayuda a
+inspeccionar la decisión, pero no demuestra su causa. LIME tuvo una
+fidelidad local baja, con R cuadrado entre 0,17 y 0,41. Por eso registramos
+esa limitación y no presentamos sus colores como una explicación precisa.
 
-[Explicar las clases debiles, confusiones y ejemplos. Mostrar Grad-CAM como una
-aproximacion a las regiones relacionadas con la decision, no como causalidad.
-Incluir la tecnica XAI para MLP o declarar por que no fue viable.]
+## Diapositiva 9: recomendación (08:25–09:10, 45 s)
 
-### Diapositiva 9 - 60 segundos
+Recomendamos CNN dos por su mayor F1, menor brecha y mejor resultado
+en la clase más débil. Tiene unos 244 mil parámetros frente a 573 mil
+de la MLP. Aceptamos un costo: entrenó en 325 segundos frente a 45,
+medidos en el mismo entorno de Jenaro. Menos parámetros no significa
+entrenar más rápido. La recomendación considera métricas, errores,
+costo y explicabilidad. No podemos medir equidad entre personas porque
+el dataset no tiene atributos demográficos, y todavía falta una prueba externa.
 
-[Comparar MLP y CNN en calidad, generalizacion, costo y explicabilidad. Indicar
-el modelo recomendado y justificarlo con mas de un criterio.]
+## Diapositiva 10 y demo: funcionamiento y cierre (09:10–10:00, 50 s)
 
-### Diapositiva 10 - 40 segundos
+**09:10–09:15:** cambiar a la demo ya abierta, sin iniciar el servidor en vivo.
 
-En conclusion, el Pipeline permite comparar los modelos de manera trazable y
-reproducible. La recomendacion final es [MODELO] porque [EVIDENCIA REAL]. Aun
-asi, el resultado se limita a letras estaticas y a la distribucion de este
-dataset. Como siguiente paso proponemos validarlo con imagenes externas mas
-diversas y monitorear su desempeno antes de cualquier uso real.
+**09:15–09:35:** pulsar «Acierto: G», después «Error: G como H».
+
+El prototipo recibe una imagen, la convierte a gris y a 28 por 28 y entrega
+la letra. Aquí acierta G; en esta otra imagen predice H aunque la real es G.
+Son ejemplos elegidos para mostrar funcionamiento y límites. La evaluación
+completa fue sobre las 7.172 imágenes, no solo sobre estos casos.
+
+**09:35–10:00:** volver a la diapositiva de cierre.
+
+El sistema también permite cargar una imagen. Los scores no garantizan
+aciertos y el rendimiento con fotos externas todavía no está validado.
+La CNN es nuestra recomendación para este prototipo de letras estáticas ASL.
+J y Z requieren movimiento. El siguiente paso es evaluar personas,
+fondos e iluminación nuevos, con consentimiento y monitoreo.

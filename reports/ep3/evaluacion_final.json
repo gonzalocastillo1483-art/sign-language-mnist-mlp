@@ -1,0 +1,228 @@
+{
+  "status": "complete",
+  "evaluated_at_utc": "2026-12-07T21:02:06.952456+00:00",
+  "base_commit": "29ad3fbb50b4f1e44955dfd655ff2317a7159825",
+  "input_hashes": {
+    "models/ep3/mlp_selected.keras": "f1571ff8d2027a8ca67da55475913ec8329415e6f4aafdef36e6734efc0a17d9",
+    "models/ep3/cnn_selected.keras": "3916c8a09790b7632fb8ad1e53703263efc4e96efa6651c6b324146039473368",
+    "data/raw/sign_mnist_train.csv": "4c2897f19fab2b0ae2a7e4fa82e969043315d9f3a1a9cc0948b576bf1189a7e5",
+    "data/raw/sign_mnist_test.csv": "0e9d67bae23e67f40728e0b63bf15ad4bd5175947b8a9fac5dd9f17ce133c47b",
+    "reports/ep3/seleccion_modelos.json": "e4ca865ef27d01241ea00ce4d10031032e8823aaf33466e6df9f760c758cd9d3"
+  },
+  "predictions_sha256": "2661608ba7ce71398738fe6c165244460fb8c01e7e550a5e4177fcf3ea414028",
+  "evaluation_code_sha256": "3563c2f40d426fe09b96bc89a014cfb630730661f84cee1640a118d360c4bcf6",
+  "seed": 42,
+  "versions": {
+    "tensorflow": "2.20.0",
+    "keras": "3.16.0",
+    "numpy": "2.3.5",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.3",
+  "models": {
+    "MLP": {
+      "id": "MLP-3",
+      "test_images": 7172,
+      "correct": 5831,
+      "errors": 1341,
+      "accuracy": 0.8130228667038483,
+      "precision_macro": 0.8044194613906281,
+      "recall_macro": 0.8008263923722122,
+      "f1_macro": 0.7939588599641446,
+      "crossentropy": 0.6905512809753418,
+      "roc_auc_ovr_macro": 0.9860131648955672,
+      "ece_10_bins": 0.07540759472493277,
+      "confidence_bins": [
+        {
+          "bin": 0,
+          "n": 0,
+          "accuracy": null,
+          "mean_score": null
+        },
+        {
+          "bin": 1,
+          "n": 28,
+          "accuracy": 0.14285714285714285,
+          "mean_score": 0.1724843531847
+        },
+        {
+          "bin": 2,
+          "n": 69,
+          "accuracy": 0.2318840579710145,
+          "mean_score": 0.2710123658180237
+        },
+        {
+          "bin": 3,
+          "n": 237,
+          "accuracy": 0.28270042194092826,
+          "mean_score": 0.3547027111053467
+        },
+        {
+          "bin": 4,
+          "n": 228,
+          "accuracy": 0.2631578947368421,
+          "mean_score": 0.44934865832328796
+        },
+        {
+          "bin": 5,
+          "n": 305,
+          "accuracy": 0.3540983606557377,
+          "mean_score": 0.5468670129776001
+        },
+        {
+          "bin": 6,
+          "n": 295,
+          "accuracy": 0.43050847457627117,
+          "mean_score": 0.6497935056686401
+        },
+        {
+          "bin": 7,
+          "n": 294,
+          "accuracy": 0.5714285714285714,
+          "mean_score": 0.7528054714202881
+        },
+        {
+          "bin": 8,
+          "n": 539,
+          "accuracy": 0.647495361781076,
+          "mean_score": 0.8534582853317261
+        },
+        {
+          "bin": 9,
+          "n": 5177,
+          "accuracy": 0.9526752945721461,
+          "mean_score": 0.9893674850463867
+        }
+      ],
+      "errors_score_ge_0_9": 245,
+      "val_accuracy": 1.0,
+      "val_f1_macro": 1.0,
+      "gap_accuracy_pp": 18.697713329615173,
+      "gap_f1_pp": 20.60411400358554,
+      "parameters": 572824,
+      "trainable_parameters": 571032,
+      "fit_seconds_original": 45.17852699989453,
+      "test_inference_seconds": 0.38013309999996636,
+      "checkpoint_sha256": "f1571ff8d2027a8ca67da55475913ec8329415e6f4aafdef36e6734efc0a17d9"
+    },
+    "CNN": {
+      "id": "CNN-2",
+      "test_images": 7172,
+      "correct": 7089,
+      "errors": 83,
+      "accuracy": 0.9884272169548243,
+      "precision_macro": 0.9900622171648271,
+      "recall_macro": 0.9890107447369688,
+      "f1_macro": 0.9893362920654022,
+      "crossentropy": 0.023879792541265488,
+      "roc_auc_ovr_macro": 0.9999815372398522,
+      "ece_10_bins": 0.004051026091918642,
+      "confidence_bins": [
+        {
+          "bin": 0,
+          "n": 0,
+          "accuracy": null,
+          "mean_score": null
+        },
+        {
+          "bin": 1,
+          "n": 0,
+          "accuracy": null,
+          "mean_score": null
+        },
+        {
+          "bin": 2,
+          "n": 0,
+          "accuracy": null,
+          "mean_score": null
+        },
+        {
+          "bin": 3,
+          "n": 0,
+          "accuracy": null,
+          "mean_score": null
+        },
+        {
+          "bin": 4,
+          "n": 2,
+          "accuracy": 0.0,
+          "mean_score": 0.46648943424224854
+        },
+        {
+          "bin": 5,
+          "n": 26,
+          "accuracy": 0.4230769230769231,
+          "mean_score": 0.5413559079170227
+        },
+        {
+          "bin": 6,
+          "n": 37,
+          "accuracy": 0.5945945945945946,
+          "mean_score": 0.6417362689971924
+        },
+        {
+          "bin": 7,
+          "n": 47,
+          "accuracy": 0.425531914893617,
+          "mean_score": 0.7559441328048706
+        },
+        {
+          "bin": 8,
+          "n": 104,
+          "accuracy": 0.8461538461538461,
+          "mean_score": 0.8608838319778442
+        },
+        {
+          "bin": 9,
+          "n": 6956,
+          "accuracy": 0.9988499137435307,
+          "mean_score": 0.9979528188705444
+        }
+      ],
+      "errors_score_ge_0_9": 8,
+      "val_accuracy": 1.0,
+      "val_f1_macro": 1.0,
+      "gap_accuracy_pp": 1.1572783045175727,
+      "gap_f1_pp": 1.066370793459781,
+      "parameters": 244248,
+      "trainable_parameters": 243800,
+      "fit_seconds_original": 325.0674711000174,
+      "test_inference_seconds": 2.213278900000205,
+      "checkpoint_sha256": "3916c8a09790b7632fb8ad1e53703263efc4e96efa6651c6b324146039473368"
+    }
+  },
+  "class_names": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+  ],
+  "scope": "Evaluación de los dos candidatos congelados. Sin fit ni reajuste por test. El test tiene uso histórico en EP1/EP2; no equivale a validación externa nueva.",
+  "timing": "fit_seconds_original procede del entorno común de entrenamiento de Jenaro. La inferencia se mide por separado y no es un benchmark de latencia de producción.",
+  "evaluation_code_snapshot": "output/ep3/final_evaluation_executed.py",
+  "selection_sha256_original_bytes": "08712862e8f6916034e6e90335a8b0e65a38615e06da2d7a76ad3630eddc701c",
+  "selection_hash_method": "SHA-256 del JSON canónico UTF-8 (claves ordenadas, sin espacios). Pesos y CSV conservan SHA-256 de bytes.",
+  "manifest_portability_note": "Se normalizó solo la huella del contenido JSON para evitar diferencias CRLF/LF entre Windows y Linux. Las predicciones no se recalcularon ni se cambiaron los candidatos."
+}

@@ -1,4 +1,32 @@
-# Clasificacion de lenguaje de senas: MLP, CNN y optimizacion
+# Clasificación de señas: MLP, CNN y optimización
+
+## Cierre de Jason EP3 y EFT
+
+La evaluación final está en [métricas EP3](reports/ep3/metricas_test_final.csv).
+CNN-2 obtiene **98,84 % de accuracy y F1 macro 0,989336**; MLP-3, **81,30 %
+y 0,793959**. Se recomienda CNN-2, aceptando mayor tiempo de entrenamiento.
+Estos resultados son nuevos de EP3. Las cifras EP1/EP2 que aparecen más
+abajo permanecen identificadas como históricas.
+
+- [Presentación grupal integrada de diez diapositivas](presentation/archivos/Presentacion_Grupal_EP3_EFT_Integrada.pptx).
+- [Instrucciones de Jason, ejecución y demo](LEEME_JASON_EP3.md).
+- [Informe integrado](INFORME_TECNICO_EP3.md), secciones 7 a 9 y cierre.
+- [Abrir notebook en Google Colab](https://colab.research.google.com/github/gonzalocastillo1483-art/sign-language-mnist-mlp/blob/ep3-optimizacion/notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
+- [Notebook completo con resultados y demo](notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
+- [Guion de Jason con demo dentro de los diez minutos](presentation/GUION_JASON_EP3.md).
+- [Cobertura de los criterios EP3 y EFT](reports/ep3/cobertura_rubricas.md).
+- [Evaluación y trazabilidad](reports/ep3/evaluacion_final.json).
+
+```powershell
+python -m pip install -r requirements-ep3.txt
+python scripts/evaluar_ep3.py
+python scripts/demo_ep3.py
+```
+
+Abrir http://127.0.0.1:8765. El notebook contiene también la misma inferencia
+y una celda que prepara Colab descargando la rama pública. Las pruebas y la ejecución
+completa entregada se realizaron localmente. El test tiene uso histórico;
+no se presenta como validación externa. Los scores no garantizan acierto.
 
 Proyecto del equipo formado por **Gonzalo Castillo, Jenaro Marin y Jason
 Aguilera** para las evaluaciones EP1, EP2 y EP3 de TLY1102.
@@ -90,9 +118,9 @@ python scripts/train_ep3.py
 ```
 
 El entrenamiento usa la particion estratificada del CSV de entrenamiento. Para
-evaluar los candidatos congelados, Jason debe cargar los dos `.keras` de
-`models/ep3/` y usar el orden de clases registrado en el manifiesto. Asi evalua
-la misma corrida sin reentrenar ni cambiar la seleccion.
+evaluar los candidatos congelados, `scripts/evaluar_ep3.py` carga los dos
+`.keras` de `models/ep3/` y usa el orden de clases del manifiesto. El cierre
+de Jason ya incluye esta evaluación, sin reentrenar ni cambiar la selección.
 
 ## Problema y dataset
 

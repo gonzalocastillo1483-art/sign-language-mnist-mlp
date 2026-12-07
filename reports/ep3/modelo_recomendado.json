@@ -1,0 +1,19 @@
+{
+  "family": "CNN",
+  "configuration": "CNN-2",
+  "path": "models/ep3/cnn_selected.keras",
+  "sha256": "3916c8a09790b7632fb8ad1e53703263efc4e96efa6651c6b324146039473368",
+  "basis": "Recomendación entre los dos candidatos preseleccionados. Sin nuevos ajustes por test.",
+  "evidence": {
+    "f1_macro": 0.9893362920654022,
+    "accuracy": 0.9884272169548243,
+    "errors": 83,
+    "accuracy_gain_pp": 17.5404350250976,
+    "f1_gain": 0.19537743210125758,
+    "gap_accuracy_pp": 1.1572783045175727,
+    "fewer_parameters_pct": 57.36072510928313,
+    "training_time_ratio": 7.195176396538478
+  },
+  "tradeoff": "Mayor tiempo de entrenamiento (325,07 s frente a 45,18 s), con menos parámetros. Grad-CAM ayuda a auditar casos, pero no demuestra causalidad. LIME MLP tiene fidelidad local limitada.",
+  "limits": "83 errores; sin validación externa ni auditoría demográfica. No se afirma que CNN sea siempre superior ni que los scores estén calibrados."
+}

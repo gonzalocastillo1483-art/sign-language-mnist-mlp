@@ -1,0 +1,13 @@
+{
+  "selection": "Primer acierto y primer error de G en el test. Ejemplos ilustrativos, no una nueva evaluación.",
+  "cases": [
+    {
+      "test_index": 0,
+      "label": "Acierto: G"
+    },
+    {
+      "test_index": 168,
+      "label": "Error: G como H"
+    }
+  ]
+}

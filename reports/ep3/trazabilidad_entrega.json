@@ -1,0 +1,262 @@
+{
+  "base_branch": "ep3-optimizacion",
+  "base_commit": "29ad3fbb50b4f1e44955dfd655ff2317a7159825",
+  "dataset": "Sign Language MNIST; continuidad confirmada por Jason",
+  "local_only": true,
+  "checks": {
+    "frozen_models_and_csv_hashes": "pass",
+    "notebook_code_cells_executed": 14,
+    "notebook_errors": 0,
+    "unit_tests_passed": 12,
+    "independent_confusion_reconciliation": "pass",
+    "demo_http_and_image_upload": "pass",
+    "browser_demo_acierto_y_error": "pass",
+    "pptx_slides": 4,
+    "pptx_structural_geometry_and_reimport": "pass",
+    "remote_colab_execution": "not_performed",
+    "group_pptx_slides": 10,
+    "group_pptx_integration": "pass",
+    "group_review_and_rehearsal": "pending",
+    "github_push": "not_performed"
+  },
+  "decisions": [
+    "Conservar intactos checkpoints, selección, particiones y nueve experimentos de Jenaro.",
+    "Evaluar los dos candidatos congelados y guardar predicciones con huellas para reutilizarlas.",
+    "Recomendar CNN-2 después de comparar calidad, generalización, clases débiles y costo.",
+    "Aplicar Grad-CAM y LIME en los mismos seis casos, registrando fidelidad limitada de LIME.",
+    "Demostrar un acierto y un error conocidos; no reajustar por test ni presentar el score como certeza.",
+    "Reservar 50 segundos del bloque oral para transición, demo y cierre.",
+    "Integrar diez diapositivas: 1–3 reconstruidas de base_ep3.md, 4–6 importadas de Jenaro y 7–10 de Jason.",
+    "Restaurar exactamente los dos gráficos y libros Excel originales de Jenaro que perdió la importación."
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "1fc2fbc41c20342e9477e44a97dd496ce7d49b328fd16b25242eb96bf35bd4e6"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "bbb63d12da39c7b8af19fad05fa78d9afdeb59f242034ec401416efdb70541fe"
+    },
+    {
+      "path": "BASE_COMMIT_EP3.txt",
+      "sha256": "09b2bd7b6656d521e42b5d0fea0d56d83771e05dc4ee89f10528ce6ec5cc03be"
+    },
+    {
+      "path": "INFORME_TECNICO_EP3.md",
+      "sha256": "ff338b4ea6598262846543f81de62d70894e9990eadde29f4bd2544286635658"
+    },
+    {
+      "path": "LEEME_JASON_EP3.md",
+      "sha256": "de7130cc8b3ed40d256d7e0fb9628716232c225ca01a63b9018f8ba53f5e6432"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9e2cd233cd05952a08df7ba35fc46920217faaed8ba7de8f5c52178335b54b7f"
+    },
+    {
+      "path": "demo/index.html",
+      "sha256": "1382ca3c44af23386c438c32c2aed21e7481528b2c8f1fc330e3fbb16513cdf3"
+    },
+    {
+      "path": "images/ep3/auditoria_xai.png",
+      "sha256": "5125fad4e163ffc155ded8dff688a2e9faea7c99d7a8dcb6caf189737360a589"
+    },
+    {
+      "path": "images/ep3/demo_0.png",
+      "sha256": "4551af6ee2ceb3ea5799563bf43d5191ba6e45d1afeaaf5f55145add0e46bc38"
+    },
+    {
+      "path": "images/ep3/demo_168.png",
+      "sha256": "c4a6fa1f95f207b082c25fcab854a842b3b29dcc225c96f742b72518805fe004"
+    },
+    {
+      "path": "images/ep3/f1_por_clase.png",
+      "sha256": "57a07c8de908b04ffe019d6ae1e7224961ddbcebc1c4bd27978093a48cfa0043"
+    },
+    {
+      "path": "images/ep3/matriz_CNN.png",
+      "sha256": "3e18a6dc4050416a514a256f66dbe7e22502e1ade01fce32cc24c89cafc963db"
+    },
+    {
+      "path": "images/ep3/matriz_MLP.png",
+      "sha256": "509a3d22b7d0f9c64ea858e0f684dbb3280bc566ad7e80faf6f7296e7f23e034"
+    },
+    {
+      "path": "images/ep3/xai_test_0.png",
+      "sha256": "ffc5b0aae5832c0d098696f8bd8a53a3711843ba4ce912dcc0a966351a19e45d"
+    },
+    {
+      "path": "images/ep3/xai_test_168.png",
+      "sha256": "601d094a0ae837b945bd53666bf578d8655150fe9671f2191cf43bf235994631"
+    },
+    {
+      "path": "images/ep3/xai_test_207.png",
+      "sha256": "16688673547c70a1a93b9f0e056cb9e61649807bd096cdd12128a5a6d6d32627"
+    },
+    {
+      "path": "images/ep3/xai_test_33.png",
+      "sha256": "d3b92b8adbe48959361f3043229bbe76305a52b9e4719e73461e0f7c9bae0e6f"
+    },
+    {
+      "path": "images/ep3/xai_test_58.png",
+      "sha256": "a105be61cd84cdd9ed1e250e8bfc1b1ad33ff6afdd3ad2c16a7807fd2ec77d0b"
+    },
+    {
+      "path": "images/ep3/xai_test_9.png",
+      "sha256": "a6930f31881a3aff549667a1a6458818e5dada8bfc1b81dcbdd852514b9b3100"
+    },
+    {
+      "path": "notebooks/04_sign_language_mnist_ep3_pipeline.ipynb",
+      "sha256": "fe953ea60029a7df0ab884baec8c04640f70fd8b34e3dcbe2c24fd881cc6ef61"
+    },
+    {
+      "path": "output/ep3/04_pipeline_ejecutado.ipynb",
+      "sha256": "fe953ea60029a7df0ab884baec8c04640f70fd8b34e3dcbe2c24fd881cc6ef61"
+    },
+    {
+      "path": "output/ep3/final_evaluation_executed.py",
+      "sha256": "3563c2f40d426fe09b96bc89a014cfb630730661f84cee1640a118d360c4bcf6"
+    },
+    {
+      "path": "presentation/ENSAYO_GRUPAL_EP3_EFT.md",
+      "sha256": "6ffcf84d28b2814e134a3047f240f857af437fb682865f4d274deca5f0f978bb"
+    },
+    {
+      "path": "presentation/GUION_JASON_EP3.md",
+      "sha256": "9d8a3e86ebc936870bfcf99d52dd5a32d7a40bc9e9915a72b4ea163cd0bb8868"
+    },
+    {
+      "path": "presentation/archivos/Jason_EP3_Diapositivas_7_a_10.pptx",
+      "sha256": "c39f76740d011284d2b7f05c66d78feedf6ba21ec4cfbade5bce2f2212a274ff"
+    },
+    {
+      "path": "presentation/archivos/Presentacion_Grupal_EP3_EFT_Integrada.pptx",
+      "sha256": "3cc3d727efeb81abbbb4b0b50fa938cb148fcaee1b7a2f47c6b4e7ae39ea741b"
+    },
+    {
+      "path": "presentation/base_ep3.md",
+      "sha256": "09e141557e1483e07d92be9e982c03652edec281cffc6d8c710b1179f7a11d76"
+    },
+    {
+      "path": "presentation/guion_ep3.md",
+      "sha256": "d8a40cf18e2b85e180cbbf40d2f34a414d979636646eb6f6856a685039eb2da2"
+    },
+    {
+      "path": "reports/ep3/README.md",
+      "sha256": "4ff2dad3d52309fada88563899c1dfed246aa7797051ac7b35dd0bb56f3b343f"
+    },
+    {
+      "path": "reports/ep3/auditoria_sesgos.md",
+      "sha256": "53e5c7610adcc441e62d4d9a413aab36fcc4396b474adafb58a315e93b269330"
+    },
+    {
+      "path": "reports/ep3/casos_demo.json",
+      "sha256": "110fbd3e1b9cef10d2e6f1fa5f734b7fccd16c345fa071f502bde8a398c7c327"
+    },
+    {
+      "path": "reports/ep3/casos_xai.csv",
+      "sha256": "7651ee72504deae026e980efb28682f1622ffde4230e7545348239e9b541137e"
+    },
+    {
+      "path": "reports/ep3/clasificacion_CNN.txt",
+      "sha256": "00a3ea222d0cc4689d9984cadb3049ccdc66b62b00d6125dde4ff100fe703d72"
+    },
+    {
+      "path": "reports/ep3/clasificacion_MLP.txt",
+      "sha256": "892c2f8bdcf5ce7b76e766de08c8544e88411817d06b76144f7859bcb265f8cc"
+    },
+    {
+      "path": "reports/ep3/cobertura_rubricas.md",
+      "sha256": "1919a65785751beb225d4c3db825c870d7226d024825352978acb02455cfebb7"
+    },
+    {
+      "path": "reports/ep3/confusiones_frecuentes.csv",
+      "sha256": "097a5d23834c57c514818b91714ec6874b8f6fd2fa5459df693512a859f8a5e6"
+    },
+    {
+      "path": "reports/ep3/evaluacion_final.json",
+      "sha256": "abb6d1c722692e6da977cdef343603826faeacf6935a6c524c61023e66677852"
+    },
+    {
+      "path": "reports/ep3/mapas_xai.npz",
+      "sha256": "38b0adf9c5cb2d09029f1eff0fb4f6cc1ccadd7a066970d63c0a944bb6c40690"
+    },
+    {
+      "path": "reports/ep3/matriz_CNN.csv",
+      "sha256": "2e7044b8b519eb45635af10bff88145e108c3790f28c4e2a5b0b77b9f4ac73a0"
+    },
+    {
+      "path": "reports/ep3/matriz_MLP.csv",
+      "sha256": "cfcb7b345db448921ec935b7cfe3779742c56bc4391ca94879d3582babac9618"
+    },
+    {
+      "path": "reports/ep3/metricas_por_clase.csv",
+      "sha256": "e96e06d5eed75983de4943d1821daf4d9de6067d8ec25a83a2031764e221c695"
+    },
+    {
+      "path": "reports/ep3/metricas_test_final.csv",
+      "sha256": "f5af50b60d2aea655b08c67068cdb9436149f17bc45e863425c76f52065baa31"
+    },
+    {
+      "path": "reports/ep3/modelo_recomendado.json",
+      "sha256": "e2a623a8f964b1f74a1dfe7243c985e27c9168ab7768ab5a88599d2b2965de04"
+    },
+    {
+      "path": "reports/ep3/predicciones_CNN.csv",
+      "sha256": "a7cc0861ce0126fc628b86c9361c75db8130ff6e36822f4300eaa911c3270752"
+    },
+    {
+      "path": "reports/ep3/predicciones_MLP.csv",
+      "sha256": "59e8e52fa837d47b857f5e1673bf533368faf842f7df6e6a61a5b993bfef3c52"
+    },
+    {
+      "path": "reports/ep3/predicciones_finales.npz",
+      "sha256": "2661608ba7ce71398738fe6c165244460fb8c01e7e550a5e4177fcf3ea414028"
+    },
+    {
+      "path": "reports/ep3/procedencia_evidencias.md",
+      "sha256": "d4486e570df83272dc6c8cb1804561ffc9284f3d20194175b3b3c2cec47d3718"
+    },
+    {
+      "path": "reports/ep3/protocolo_xai.json",
+      "sha256": "85dc8a0a2304121eee8212eb74a5761e284d145236b7a74bda749b74d4f4bc02"
+    },
+    {
+      "path": "requirements-ep3.txt",
+      "sha256": "a873003fa123acc6c14bf14f15e17396e5f4f827909454a326b6ea9a720fb977"
+    },
+    {
+      "path": "requirements-lock-jason.txt",
+      "sha256": "1d67907e6555c3de573437a0f924efa47afda65beb1e2f401a5cfbf532faa5b3"
+    },
+    {
+      "path": "scripts/auditar_xai_ep3.py",
+      "sha256": "c255900adac14b08ba55100e63e477825cdc5594f719b1b5912b9fda023aadb9"
+    },
+    {
+      "path": "scripts/build_ep3_notebook.py",
+      "sha256": "7194ec5fce03bd967c515ee5b3f401caeb34a2e3c4e0475a9a511c989816d2ee"
+    },
+    {
+      "path": "scripts/demo_ep3.py",
+      "sha256": "bb24e948d356ea885473a4a3f94666ed37ae1e0caa87101c55f135b9aef13101"
+    },
+    {
+      "path": "scripts/evaluar_ep3.py",
+      "sha256": "5515ba9df2d2bc9857657925103650670a1271754b89a46270d0972bf2738f6e"
+    },
+    {
+      "path": "src/sign_mlp/demo.py",
+      "sha256": "f3996b685c68ae79bad98184b5514f51dd0ca82ba55766d0a81eb9babe52359c"
+    },
+    {
+      "path": "src/sign_mlp/final_evaluation.py",
+      "sha256": "910b1a4e4b7e0487131ceaeeebd5b20cffeef88b14e6d41ba6de41e278a8f47f"
+    },
+    {
+      "path": "tests/test_ep3_final.py",
+      "sha256": "d4c1ef711aec8285e96f656488127e44d7c0d0b4616b49505ae4801d7d97d459"
+    }
+  ]
+}

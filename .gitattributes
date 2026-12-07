@@ -1,3 +1,6 @@
 # Conservar exactamente los bytes originales del dataset en cualquier sistema.
 data/raw/sign_mnist_train.csv -text whitespace=cr-at-eol
 data/raw/sign_mnist_test.csv -text whitespace=cr-at-eol
+
+# Preserve the source snapshot whose exact bytes identify the original evaluation.
+output/ep3/final_evaluation_executed.py -text

@@ -1,0 +1,123 @@
+{
+  "checkpoint_hashes": {
+    "MLP": "f1571ff8d2027a8ca67da55475913ec8329415e6f4aafdef36e6734efc0a17d9",
+    "CNN": "3916c8a09790b7632fb8ad1e53703263efc4e96efa6651c6b324146039473368"
+  },
+  "gradcam": {
+    "layer": "relu_conv_3",
+    "target": "logit de la clase predicha y de la real",
+    "native_resolution": [
+      7,
+      7
+    ]
+  },
+  "lime": {
+    "version": "0.2.0.1",
+    "seed": 42,
+    "samples": 1600,
+    "segments": 49,
+    "block_pixels": [
+      4,
+      4
+    ],
+    "hide_color": 0,
+    "kernel_width": 0.25,
+    "target": "softmax de la clase predicha de MLP",
+    "local_fidelity": "R² del sustituto ponderado"
+  },
+  "selection": "Primer acierto y primer error de las tres clases de menor F1 CNN; mismas imágenes para MLP.",
+  "cases": [
+    {
+      "test_index": 0,
+      "reason": "acierto CNN, clase débil G",
+      "real": "G",
+      "cnn_predicted": "G",
+      "cnn_score": 0.9999953508377075,
+      "mlp_predicted": "G",
+      "mlp_score": 0.9996170997619629,
+      "lime_target": "G",
+      "lime_surrogate_r2": 0.38436828639887866,
+      "lime_local_prediction": 0.25540460727056796,
+      "lime_network_prediction": 0.9996170997619629,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    },
+    {
+      "test_index": 168,
+      "reason": "error CNN, clase débil G",
+      "real": "G",
+      "cnn_predicted": "H",
+      "cnn_score": 0.703156054019928,
+      "mlp_predicted": "G",
+      "mlp_score": 0.8589963912963867,
+      "lime_target": "G",
+      "lime_surrogate_r2": 0.41031123209290055,
+      "lime_local_prediction": 0.3013505890559749,
+      "lime_network_prediction": 0.8589963912963867,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    },
+    {
+      "test_index": 9,
+      "reason": "acierto CNN, clase débil H",
+      "real": "H",
+      "cnn_predicted": "H",
+      "cnn_score": 0.9999984502792358,
+      "mlp_predicted": "H",
+      "mlp_score": 0.9999120235443115,
+      "lime_target": "H",
+      "lime_surrogate_r2": 0.39642762062831205,
+      "lime_local_prediction": 0.2207168781861953,
+      "lime_network_prediction": 0.9999120235443115,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    },
+    {
+      "test_index": 58,
+      "reason": "error CNN, clase débil H",
+      "real": "H",
+      "cnn_predicted": "G",
+      "cnn_score": 0.7528373599052429,
+      "mlp_predicted": "G",
+      "mlp_score": 0.9914817810058594,
+      "lime_target": "G",
+      "lime_surrogate_r2": 0.32059108243930645,
+      "lime_local_prediction": 0.19046977758117056,
+      "lime_network_prediction": 0.9914817810058594,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    },
+    {
+      "test_index": 33,
+      "reason": "acierto CNN, clase débil T",
+      "real": "T",
+      "cnn_predicted": "T",
+      "cnn_score": 0.9999984502792358,
+      "mlp_predicted": "T",
+      "mlp_score": 0.984836757183075,
+      "lime_target": "T",
+      "lime_surrogate_r2": 0.17328767891738361,
+      "lime_local_prediction": 0.10811726927069511,
+      "lime_network_prediction": 0.984836757183075,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    },
+    {
+      "test_index": 207,
+      "reason": "error CNN, clase débil T",
+      "real": "T",
+      "cnn_predicted": "X",
+      "cnn_score": 0.7462289333343506,
+      "mlp_predicted": "X",
+      "mlp_score": 0.5739372968673706,
+      "lime_target": "X",
+      "lime_surrogate_r2": 0.27906513929980414,
+      "lime_local_prediction": 0.16088741858556577,
+      "lime_network_prediction": 0.5739372968673706,
+      "gradcam_positive_max": 1.0,
+      "gradcam_true_positive_max": 1.0
+    }
+  ],
+  "limits": "No son pruebas causales ni de confianza o equidad. LIME depende de la segmentación y del negro usado para ocultar bloques. Su fidelidad puede ser baja; Grad-CAM es grueso y puede ser nulo para una clase.",
+  "code_sha256": "c255900adac14b08ba55100e63e477825cdc5594f719b1b5912b9fda023aadb9"
+}
