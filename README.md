@@ -13,6 +13,7 @@ abajo permanecen identificadas como históricas.
 - [Informe integrado](INFORME_TECNICO_EP3.md), secciones 7 a 9 y cierre.
 - [Abrir notebook en Google Colab](https://colab.research.google.com/github/gonzalocastillo1483-art/sign-language-mnist-mlp/blob/ep3-optimizacion/notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
 - [Notebook completo con resultados y demo](notebooks/04_sign_language_mnist_ep3_pipeline.ipynb).
+- [Pauta de ensayo grupal con tiempos y preguntas](presentation/ENSAYO_GRUPAL_EP3_EFT.md).
 - [Guion de Jason con demo dentro de los diez minutos](presentation/GUION_JASON_EP3.md).
 - [Cobertura de los criterios EP3 y EFT](reports/ep3/cobertura_rubricas.md).
 - [Evaluación y trazabilidad](reports/ep3/evaluacion_final.json).
@@ -25,7 +26,9 @@ python scripts/demo_ep3.py
 
 Abrir http://127.0.0.1:8765. El notebook contiene también la misma inferencia
 y una celda que prepara Colab descargando la rama pública. Las pruebas y la ejecución
-completa entregada se realizaron localmente. El test tiene uso histórico;
+completa original se realizaron localmente. Colab también ejecutó las 14 celdas sin errores;
+la [verificación remota](reports/ep3/verificacion_colab.json) y el
+[notebook ejecutado en Colab](output/ep3/04_pipeline_ejecutado_colab.ipynb) conservan la evidencia. El test tiene uso histórico;
 no se presenta como validación externa. Los scores no garantizan acierto.
 
 Proyecto del equipo formado por **Gonzalo Castillo, Jenaro Marin y Jason

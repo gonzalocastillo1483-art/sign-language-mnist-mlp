@@ -734,8 +734,11 @@ El registro `reports/ep3/trazabilidad_entrega.json` identifica los archivos
 modificados y la rama base. `scripts/evaluar_ep3.py` verifica y reutiliza
 las predicciones; `scripts/auditar_xai_ep3.py` permite regenerar las explicaciones.
 El notebook entregado se ejecutó completo en el entorno local registrado.
-Incluye preparación para Colab desde la rama pública, sin afirmar una ejecución
-remota que todavía debe comprobar el grupo si utilizará esa plataforma.
+La comprobación adicional en Google Colab ejecutó las 14 celdas sin errores,
+incluidas la lectura de evidencias y la inferencia de los dos ejemplos de demo.
+`reports/ep3/verificacion_colab.json` y
+`output/ep3/04_pipeline_ejecutado_colab.ipynb` documentan esta ejecución
+separadamente. No se reentrenaron candidatos ni se regeneraron mapas XAI.
 
 ## Referencias internas
 

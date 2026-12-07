@@ -2,7 +2,7 @@
   "base_branch": "ep3-optimizacion",
   "base_commit": "29ad3fbb50b4f1e44955dfd655ff2317a7159825",
   "dataset": "Sign Language MNIST; continuidad confirmada por Jason",
-  "local_only": true,
+  "local_only": false,
   "checks": {
     "frozen_models_and_csv_hashes": "pass",
     "notebook_code_cells_executed": 14,
@@ -13,11 +13,11 @@
     "browser_demo_acierto_y_error": "pass",
     "pptx_slides": 4,
     "pptx_structural_geometry_and_reimport": "pass",
-    "remote_colab_execution": "not_performed",
+    "remote_colab_execution": "pass",
     "group_pptx_slides": 10,
     "group_pptx_integration": "pass",
     "group_review_and_rehearsal": "pending",
-    "github_push": "not_performed"
+    "github_push": "pass"
   },
   "decisions": [
     "Conservar intactos checkpoints, selección, particiones y nueve experimentos de Jenaro.",
@@ -44,15 +44,15 @@
     },
     {
       "path": "INFORME_TECNICO_EP3.md",
-      "sha256": "ff338b4ea6598262846543f81de62d70894e9990eadde29f4bd2544286635658"
+      "sha256": "554c7ed9c3c2373584e5ea8f34cefd6d91404d31e56955e8d45e1fb54b6f168b"
     },
     {
       "path": "LEEME_JASON_EP3.md",
-      "sha256": "de7130cc8b3ed40d256d7e0fb9628716232c225ca01a63b9018f8ba53f5e6432"
+      "sha256": "32f215b07fddb0aba402f90255791f7c80172688e021ceb083cd14940c7f896a"
     },
     {
       "path": "README.md",
-      "sha256": "9e2cd233cd05952a08df7ba35fc46920217faaed8ba7de8f5c52178335b54b7f"
+      "sha256": "ef47b801bc6bd1abe8050c71c56b1227e712985b44ca96e4ad3c9aa3c63e3b8f"
     },
     {
       "path": "demo/index.html",
@@ -115,6 +115,10 @@
       "sha256": "fe953ea60029a7df0ab884baec8c04640f70fd8b34e3dcbe2c24fd881cc6ef61"
     },
     {
+      "path": "output/ep3/04_pipeline_ejecutado_colab.ipynb",
+      "sha256": "2c9a3b235d9d35e6fd688aa6a4b521ce51648592f6694d9ee02872b58226cc90"
+    },
+    {
       "path": "output/ep3/final_evaluation_executed.py",
       "sha256": "3563c2f40d426fe09b96bc89a014cfb630730661f84cee1640a118d360c4bcf6"
     },
@@ -168,7 +172,7 @@
     },
     {
       "path": "reports/ep3/cobertura_rubricas.md",
-      "sha256": "1919a65785751beb225d4c3db825c870d7226d024825352978acb02455cfebb7"
+      "sha256": "0c8eb3a4eafb7d13f21d48d101d5fdaca84d1e6cf8c9f07b43ea340682c9c5b5"
     },
     {
       "path": "reports/ep3/confusiones_frecuentes.csv",
@@ -221,6 +225,14 @@
     {
       "path": "reports/ep3/protocolo_xai.json",
       "sha256": "85dc8a0a2304121eee8212eb74a5761e284d145236b7a74bda749b74d4f4bc02"
+    },
+    {
+      "path": "reports/ep3/publicacion.json",
+      "sha256": "3582f66cabcbafa99586b8c71e1c386964869cef1e094400b98af89e5ce4d8d0"
+    },
+    {
+      "path": "reports/ep3/verificacion_colab.json",
+      "sha256": "981c91a5ea887a4d908247a8342278d78adf07da3837dc50509625a534d795bd"
     },
     {
       "path": "requirements-ep3.txt",

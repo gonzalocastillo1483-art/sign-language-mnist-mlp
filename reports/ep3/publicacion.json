@@ -1,0 +1,9 @@
+{
+  "branch": "ep3-optimizacion",
+  "delivery_commit": "085d56ad0cbfbc458d0b0377fa76f4e8dd5ed3c3",
+  "commit_url": "https://github.com/gonzalocastillo1483-art/sign-language-mnist-mlp/commit/085d56ad0cbfbc458d0b0377fa76f4e8dd5ed3c3",
+  "remote_verified": true,
+  "verification": "Git push exitoso y lectura independiente de la rama con el conector GitHub",
+  "rubric_pdfs_published": false,
+  "scope": "Código, documentación y evidencias generadas de los CSV y checkpoints ya públicos"
+}

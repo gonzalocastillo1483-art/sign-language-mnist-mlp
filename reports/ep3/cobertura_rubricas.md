@@ -53,7 +53,8 @@ Referencia: EFT, páginas impresas 8–10.
   imágenes evaluadas.
 - **EP3, Google Colab:** el notebook incorpora una primera celda de
   preparación que descarga la rama pública del proyecto. La ejecución registrada fue local.
-  El grupo debe comprobar la sesión Colab si esa será su plataforma de entrega.
+  La sesión Colab ejecutó las 14 celdas sin errores. El registro
+  `verificacion_colab.json` y el notebook descargado conservan la evidencia.
 - **Ambas, reproducibilidad:** datos, modelos, código, requisitos y evidencias
   se incluyen en el paquete. `requirements-lock-jason.txt` registra el entorno
   local de evaluación. Entrenar de nuevo es una nueva corrida, no la misma
@@ -74,11 +75,12 @@ Referencia: EFT, páginas impresas 8–10.
 - Se reprodujo la partición de validación y el F1 macro de los pesos cargados.
 - Se cotejaron las métricas con un cálculo independiente desde las matrices.
 - El notebook completo ejecutó sus 14 celdas de código sin errores localmente.
-- Pasaron once pruebas, incluidas Grad-CAM, remapeo de clases, rechazo de
+- Pasaron doce pruebas, incluidas Grad-CAM, remapeo de clases, rechazo de
   checkpoints alterados, carga de imagen PNG y rutas HTTP de la demo.
 - Se revisaron los mapas XAI y se documentó la baja fidelidad de LIME.
 
 El estado de las figuras y diapositivas corresponde a los archivos finales
 del paquete. La presentación grupal está integrada: 1–3 reconstruidas de la documentación,
-4–6 de Jenaro y 7–10 de Jason. El ensayo, defensa y comprobación remota en Colab son tareas
-humanas pendientes y no se marcan como realizadas.
+4–6 de Jenaro y 7–10 de Jason. La comprobación remota en Colab está completada.
+El ensayo, la defensa y la revisión final del equipo siguen pendientes;
+la pauta `presentation/ENSAYO_GRUPAL_EP3_EFT.md` prepara ese trabajo humano.

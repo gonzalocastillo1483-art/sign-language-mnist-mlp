@@ -36,13 +36,16 @@ de acierto. Ctrl+C en la consola cierra el servidor.
 El notebook contiene la misma demo sin necesitar el servidor. Para Colab,
 abrir [el notebook desde GitHub en Colab](https://colab.research.google.com/github/gonzalocastillo1483-art/sign-language-mnist-mlp/blob/ep3-optimizacion/notebooks/04_sign_language_mnist_ep3_pipeline.ipynb) y ejecutar desde la primera
 celda: descarga la rama pública y prepara el proyecto. La comprobación remota
-se documenta por separado de la ejecución local.
+terminó correctamente: 14 celdas, cero errores y demo con un acierto y un error.
+La evidencia está en `output/ep3/04_pipeline_ejecutado_colab.ipynb` y
+`reports/ep3/verificacion_colab.json`, separada de la ejecución local original.
 
 ## Integrar con el grupo
 
 Esta carpeta es una copia de `ep3-optimizacion`, base `29ad3fb`. Los modelos
 y la selección de Jenaro se conservaron intactos. El trabajo nuevo está
-preparado para publicarse en la misma rama; el commit remoto identifica la versión compartida.
+publicado en la misma rama, en el commit `085d56a`; el registro
+`reports/ep3/publicacion.json` identifica la versión compartida verificada.
 
 Para recibir la versión compartida, desde la copia habitual del equipo:
 
@@ -61,7 +64,8 @@ La presentación grupal de diez diapositivas ya está en
 Las 1–3 se reconstruyeron del contenido de `base_ep3.md`; las 4–6 conservan
 el contenido, las curvas y los libros de datos originales de Jenaro; las
 7–10 corresponden al cierre de Jason. El grupo debe revisar y ensayar los
-diez minutos y comprobar Colab si presentará desde allí.
+diez minutos. Colab ya se comprobó con todas las celdas sin errores.
+Usar `presentation/ENSAYO_GRUPAL_EP3_EFT.md` para los turnos y preguntas.
 Los tres deben poder responder sobre el flujo completo.
 
 ## Volver a generar evidencia

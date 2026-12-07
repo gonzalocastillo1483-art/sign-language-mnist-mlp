@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "platform": "Google Colab, backend Google Compute Engine Python 3",
+  "source_commit": "085d56ad0cbfbc458d0b0377fa76f4e8dd5ed3c3",
+  "notebook_url": "https://colab.research.google.com/github/gonzalocastillo1483-art/sign-language-mnist-mlp/blob/ep3-optimizacion/notebooks/04_sign_language_mnist_ep3_pipeline.ipynb",
+  "method": "Ejecutar todo desde GitHub mediante la interfaz de Colab; descargar .ipynb y comprobar conteos, ausencia de errores y salidas",
+  "executed_code_cells": 14,
+  "execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "error_outputs": 0,
+  "evidence": "output/ep3/04_pipeline_ejecutado_colab.ipynb",
+  "evidence_sha256": "2c9a3b235d9d35e6fd688aa6a4b521ce51648592f6694d9ee02872b58226cc90",
+  "demo_cases": [
+    "Test 0 | real: G | predicha: G | acierto",
+    "Test 168 | real: G | predicha: H | error"
+  ],
+  "scope": "Se verificaron datos, EDA, lectura de resultados y XAI existentes, huellas del evaluador y nueva inferencia de la demo. No se reentrenaron modelos ni se regeneraron mapas XAI.",
+  "historical_metrics": "Las métricas oficiales conservan la evaluación original de Windows; la comprobación Colab reutiliza sus predicciones verificadas."
+}
