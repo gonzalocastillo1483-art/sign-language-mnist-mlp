@@ -1,20 +1,220 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASL · Clasificador de letras</title>
-<style>
-:root{color-scheme:light;font-family:Segoe UI,Arial,sans-serif;color:#193648;background:#f3f6f7}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:48px 32px}header{border-bottom:1px solid #cdd9de;padding-bottom:28px;margin-bottom:32px}header p{color:#526b78;max-width:720px;line-height:1.6}h1{font-size:40px;margin:8px 0 12px;letter-spacing:-1.2px}.eyebrow{font-size:13px;font-weight:700;color:#087f87;letter-spacing:1.8px}h2{font-size:21px;margin:0 0 18px}button,.file{border:1px solid #beced5;background:white;color:#193648;border-radius:7px;padding:11px 17px;font:inherit;font-weight:600;cursor:pointer;display:inline-block}button:hover,.file:hover{border-color:#087f87;background:#edf7f7}.primary{background:#087f87;color:white;border-color:#087f87}.primary:hover{background:#066b72;color:white}button:disabled{opacity:.5;cursor:wait}.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}section{min-width:0}.row{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.muted{font-size:14px;line-height:1.6;color:#526b78}input[type=number]{font:inherit;width:110px;padding:10px;border:1px solid #beced5;border-radius:7px}#preview{width:224px;height:224px;object-fit:contain;image-rendering:pixelated;background:#e2e9ed;border:1px solid #cdd9de;border-radius:4px}#letter{font-size:90px;line-height:1;font-weight:700;color:#087f87;margin:10px 0 16px}.ranking{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #e2e9ed}.result{background:white;padding:28px;border-radius:10px}#status{min-height:28px;color:#526b78;font-size:14px}#truth{font-weight:600;margin:12px 0}footer{margin-top:38px;border-top:1px solid #cdd9de;padding-top:20px;font-size:13px;line-height:1.7;color:#526b78}@media(max-width:700px){main{padding:24px 20px}.grid{grid-template-columns:1fr;gap:28px}h1{font-size:32px}}
-</style></head><body><main>
-<header><div class="eyebrow">PROTOTIPO EP3 Y EXAMEN TRANSVERSAL</div><h1>Una imagen, una letra ASL</h1><p>Clasificación de 24 señas estáticas con una red convolucional. Prueba imágenes del conjunto oficial o carga una imagen de una mano.</p></header>
-<div class="grid"><section><h2>Imagen de entrada</h2><label class="file" for="upload">Cargar PNG o JPG</label><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-<p class="muted">La imagen completa se convierte a escala de grises y se ajusta a 28 × 28 píxeles. Revisa la vista procesada.</p><img id="preview" alt="Vista de la imagen procesada" hidden>
-<h2 style="margin-top:26px">Ejemplos de prueba</h2><div id="cases" class="row"></div><p class="muted">Ejemplos elegidos para mostrar un acierto y un error conocidos. Puedes consultar cualquier índice del test.</p><div class="row"><label for="index" class="muted">Índice (0–7171)</label><input id="index" type="number" min="0" max="7171" value="0"><button id="predict" class="primary">Predecir</button></div><p id="status" role="status" aria-live="polite">Selecciona una imagen para comenzar.</p></section>
-<section class="result"><h2>Predicción</h2><div id="model" class="muted">Modelo CNN-2</div><div id="letter">—</div><div id="truth"></div><div id="ranking"></div><p class="muted">Los valores son scores softmax. Un score alto puede acompañar una predicción incorrecta.</p></section></div>
-<footer>Sign Language MNIST · Gonzalo Castillo, Jenaro Marin y Jason Aguilera<br>Reconoce letras aisladas de ASL en las condiciones del dataset. J y Z requieren movimiento y quedan fuera del alcance. Las imágenes externas todavía necesitan validación específica.</footer>
-</main><script>
-const $=id=>document.getElementById(id); let busy=false;
-function show(data){$('preview').src=data.processed_image;$('preview').hidden=false;$('letter').textContent=data.predicted;$('model').textContent='Modelo '+data.model;$('ranking').replaceChildren();for(const item of data.top3){let row=document.createElement('div');row.className='ranking';let a=document.createElement('span'),b=document.createElement('span');a.textContent='Letra '+item.letter;b.textContent=(item.score*100).toFixed(2)+' %';row.append(a,b);$('ranking').append(row)}$('truth').textContent=data.actual?'Etiqueta real: '+data.actual+' · '+(data.correct?'Acierto':'Error'):'Imagen cargada · etiqueta real desconocida';$('status').textContent='Predicción completada.'}
-async function request(url,options){if(busy)return;busy=true;$('predict').disabled=true;$('status').textContent='Procesando imagen…';try{let response=await fetch(url,options),data=await response.json();if(!response.ok)throw Error(data.error);show(data)}catch(error){$('status').textContent=error.message}finally{busy=false;$('predict').disabled=false}}
-$('predict').onclick=()=>request('/api/example?index='+encodeURIComponent($('index').value));
-$('upload').onchange=async event=>{let file=event.target.files[0];if(!file)return;if(file.size>5_000_000){$('status').textContent='Usa una imagen de hasta 5 MB.';return}let reader=new FileReader();reader.onload=()=>request('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:reader.result})});reader.readAsDataURL(file)};
-fetch('/api/cases').then(r=>r.json()).then(data=>{for(const item of data.cases){let b=document.createElement('button');b.textContent=item.label;b.onclick=()=>{$('index').value=item.test_index;request('/api/example?index='+item.test_index)};$('cases').append(b)}}).catch(()=>{$('status').textContent='No se pudo cargar la lista de ejemplos.'});
-</script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASL · Clasificador de letras</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Arial, sans-serif; color: #193648; background: #f3f6f7; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main { max-width: 1080px; margin: auto; padding: 36px 32px; }
+    header { border-bottom: 1px solid #cdd9de; padding-bottom: 22px; margin-bottom: 26px; }
+    header p { margin: 0; max-width: 720px; }
+    h1 { font-size: clamp(30px, 5vw, 40px); margin: 6px 0 10px; letter-spacing: -1.2px; }
+    h2 { font-size: 21px; margin: 0 0 12px; }
+    .eyebrow { font-size: 13px; font-weight: 700; color: #087f87; letter-spacing: 1.4px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: 30px; align-items: start; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 11px 0; }
+    .muted { font-size: 14px; line-height: 1.5; color: #526b78; }
+    button, input { font: inherit; }
+    button { border: 1px solid #beced5; background: white; color: #193648; border-radius: 7px; padding: 9px 13px; font-weight: 600; cursor: pointer; }
+    button:hover { border-color: #087f87; background: #edf7f7; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .primary { background: #087f87; color: white; border-color: #087f87; }
+    .primary:hover:not(:disabled) { background: #066b72; }
+    input[type=number] { width: 82px; padding: 8px; border: 1px solid #beced5; border-radius: 7px; }
+    #status { margin: 6px 0 12px; font-variant-numeric: tabular-nums; }
+    .visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    figure { margin: 0; min-width: 0; }
+    figure img, .map-empty {
+      display: block; width: 100%; aspect-ratio: 1; object-fit: contain;
+      background: #e2e9ed; border: 1px solid #cdd9de; border-radius: 6px;
+    }
+    #preview { image-rendering: pixelated; }
+    .map-empty { display: flex; align-items: center; text-align: center; padding: 12px; margin: 0; }
+    figcaption { margin-top: 7px; font-size: 14px; font-weight: 600; }
+    #gradcam-help { margin: 8px 0 0; }
+    .result { background: white; padding: 22px; border-radius: 10px; }
+    #letter { font-size: 76px; line-height: 1; font-weight: 700; color: #087f87; margin-top: 7px; }
+    #truth { font-weight: 600; margin: 10px 0 17px; }
+    .ranking, .rank-header { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; }
+    .ranking { border-bottom: 1px solid #e2e9ed; font-variant-numeric: tabular-nums; }
+    .rank-header { font-weight: 600; }
+    footer { margin-top: 26px; border-top: 1px solid #cdd9de; padding-top: 14px; font-size: 13px; color: #526b78; }
+    @media (max-width: 720px) {
+      main { padding: 22px 16px; }
+      .grid { grid-template-columns: 1fr; gap: 20px; }
+      .visuals { max-width: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">PROTOTIPO EP3 Y EXAMEN TRANSVERSAL</div>
+      <h1>Una imagen, una letra ASL</h1>
+      <p class="muted">Clasificación de 24 letras estáticas. Prueba los ejemplos del conjunto oficial o carga una imagen de una mano.</p>
+    </header>
+
+    <div class="grid">
+      <section aria-labelledby="examples-title">
+        <h2 id="examples-title">Ejemplos de prueba</h2>
+        <div id="cases" class="row"></div>
+        <div class="row">
+          <label for="index" class="muted">Índice (0–7171)</label>
+          <input id="index" type="number" min="0" max="7171" value="0">
+          <button id="predict" class="primary">Predecir</button>
+          <button id="choose-file" type="button">Cargar imagen</button>
+          <input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <p id="status" class="muted" role="status" aria-live="polite">Selecciona un ejemplo para comenzar.</p>
+        <div id="visuals" class="visuals" hidden>
+          <figure>
+            <img id="preview" alt="Imagen que recibe el modelo">
+            <figcaption>Entrada procesada · 28 × 28</figcaption>
+          </figure>
+          <figure id="gradcam" hidden>
+            <img id="gradcam-image" alt="" hidden>
+            <p id="gradcam-empty" class="map-empty muted" hidden>El mapa no encontró regiones con contribución positiva.</p>
+            <figcaption id="gradcam-label"></figcaption>
+          </figure>
+        </div>
+        <p id="gradcam-help" class="muted" hidden>Las zonas más cálidas se asocian más al puntaje de esa letra dentro de esta imagen. El mapa es aproximado.</p>
+      </section>
+
+      <section class="result" aria-labelledby="prediction-title">
+        <h2 id="prediction-title">Predicción</h2>
+        <div id="model" class="muted">Modelo CNN-2</div>
+        <div id="letter">—</div>
+        <div id="truth"></div>
+        <div id="scores" hidden>
+          <div class="rank-header muted"><span>Letra</span><span>Puntaje softmax</span></div>
+          <div id="ranking"></div>
+          <p class="muted">El puntaje expresa cuánto favorece el modelo a cada letra. Un valor alto también puede acompañar un error.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer>Sign Language MNIST · Gonzalo Castillo, Jenaro Marin y Jason Aguilera<br>Reconoce letras aisladas de ASL. J y Z requieren movimiento y quedan fuera del alcance.</footer>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const percent = new Intl.NumberFormat('es-CL', {
+      style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 4,
+    });
+    let busy = false;
+
+    function formatScore(score) {
+      if (score >= 1) return '≈100 %';
+      if (score >= 0.9999995) return '>99,9999 %';
+      return percent.format(score);
+    }
+
+    function show(data) {
+      $('preview').src = data.processed_image;
+      $('visuals').hidden = false;
+      const target = data.gradcam_target;
+      const overlay = data.gradcam_image;
+      $('gradcam').hidden = !target;
+      $('gradcam-empty').hidden = !target || Boolean(overlay);
+      if (target && !overlay && data.gradcam_note) $('gradcam-empty').textContent = data.gradcam_note;
+      $('gradcam-help').hidden = !overlay;
+      $('gradcam-label').textContent = target ? `Grad-CAM de la predicción ${target}` : '';
+      const heatmap = $('gradcam-image');
+      heatmap.hidden = !overlay;
+      if (overlay) {
+        heatmap.src = overlay;
+        heatmap.alt = `Mapa de calor para la letra predicha ${target}`;
+      } else {
+        heatmap.removeAttribute('src');
+        heatmap.alt = '';
+      }
+
+      $('model').textContent = `Modelo ${data.model}`;
+      $('letter').textContent = data.predicted;
+      $('truth').textContent = data.actual
+        ? `Etiqueta real: ${data.actual} · ${data.correct ? 'Acierto' : 'Error'}`
+        : 'Imagen cargada · etiqueta real desconocida';
+      $('scores').hidden = false;
+      $('ranking').replaceChildren();
+      for (const item of data.top3) {
+        const row = document.createElement('div');
+        row.className = 'ranking';
+        const letter = document.createElement('span');
+        const score = document.createElement('span');
+        letter.textContent = item.letter;
+        score.textContent = formatScore(item.score);
+        row.append(letter, score);
+        $('ranking').append(row);
+      }
+      const prediction = `Predicción: ${data.predicted} · ${formatScore(data.top3[0].score)}`;
+      $('status').textContent = data.actual
+        ? `${prediction} · Real: ${data.actual} (${data.correct ? 'acierto' : 'error'})`
+        : prediction;
+    }
+
+    function setBusy(value) {
+      busy = value;
+      for (const input of document.querySelectorAll('#cases button, #predict, #choose-file, #upload')) {
+        input.disabled = value;
+      }
+    }
+
+    async function request(url, options) {
+      if (busy) return;
+      setBusy(true);
+      $('status').textContent = 'Procesando imagen…';
+      try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        show(data);
+      } catch (error) {
+        $('status').textContent = error.message;
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    function predictIndex(index) {
+      return request(`/api/example?index=${encodeURIComponent(index)}`);
+    }
+
+    $('predict').onclick = () => predictIndex($('index').value);
+    $('choose-file').onclick = () => $('upload').click();
+    $('upload').onchange = (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 5_000_000) {
+        $('status').textContent = 'Usa una imagen de hasta 5 MB.';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => request('/api/predict', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: reader.result }),
+      });
+      reader.onerror = () => { $('status').textContent = 'No se pudo leer la imagen.'; };
+      reader.readAsDataURL(file);
+    };
+
+    fetch('/api/cases').then((response) => {
+      if (!response.ok) throw new Error('No se pudo cargar la lista de ejemplos.');
+      return response.json();
+    }).then((data) => {
+      for (const item of data.cases) {
+        const button = document.createElement('button');
+        button.textContent = item.label;
+        button.disabled = busy;
+        button.onclick = () => {
+          $('index').value = item.test_index;
+          predictIndex(item.test_index);
+        };
+        $('cases').append(button);
+      }
+    }).catch(() => { $('status').textContent = 'No se pudo cargar la lista de ejemplos.'; });
+  </script>
+</body>
+</html>
